@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="images/banner.png" alt="OMNI ALARM">
-</p>
-
-<p align="center">
-  Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.
+  <img src="images/banner.gif" alt="OMNI ALARM">
 </p>
 
 <p align="center">
   <a href="https://github.com/katamekun/omni-alarm/releases/latest">
-    <img src="images/download-button.png" alt="Download the latest APK" height="52">
+    <img src="images/download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB" width="420">
   </a>
+</p>
+
+<p align="center">
+  Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.
 </p>
 
 ## Screenshots
@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="images/demo.mp4">
-    <img src="images/video-poster.png" width="230" alt="Play the OMNI ALARM clip">
+    <img src="images/ring.gif" width="260" alt="Play the OMNI ALARM clip">
   </a>
 </p>
 
