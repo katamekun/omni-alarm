@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="images/banner.gif" alt="OMNI ALARM">
+  <img src="images/14-banner.gif" alt="OMNI ALARM">
 </p>
 
 <p align="center">
   <a href="https://github.com/katamekun/omni-alarm/releases/latest">
-    <img src="images/download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB" width="420">
+    <img src="images/15-download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB" width="420">
   </a>
 </p>
 
@@ -15,20 +15,20 @@
 ## Screenshots
 
 <p align="center">
-  <img src="images/shot-1-alarms.png" width="112" alt="Alarms">
-  <img src="images/shot-2-ringing.png" width="112" alt="Alarm ringing">
-  <img src="images/shot-3-places.png" width="112" alt="Places">
-  <img src="images/shot-4-message.png" width="112" alt="Message trigger">
-  <img src="images/shot-5-reminders.png" width="112" alt="Reminders">
-  <img src="images/shot-6-tasks.png" width="112" alt="Tasks">
-  <img src="images/shot-7-stats.png" width="112" alt="Stats">
+  <img src="images/4-shot-1-alarms.png" width="112" alt="Alarms">
+  <img src="images/5-shot-2-ringing.png" width="112" alt="Alarm ringing">
+  <img src="images/6-shot-3-places.png" width="112" alt="Places">
+  <img src="images/7-shot-4-message.png" width="112" alt="Message trigger">
+  <img src="images/8-shot-5-reminders.png" width="112" alt="Reminders">
+  <img src="images/9-shot-6-tasks.png" width="112" alt="Tasks">
+  <img src="images/10-shot-7-stats.png" width="112" alt="Stats">
 </p>
 
 ## Video
 
 <p align="center">
-  <a href="images/demo.mp4">
-    <img src="images/ring.gif" width="260" alt="Play the OMNI ALARM clip">
+  <a href="images/12-demo.mp4">
+    <img src="images/16-ring.gif" width="260" alt="Play the OMNI ALARM clip">
   </a>
 </p>
 
