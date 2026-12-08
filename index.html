@@ -30,14 +30,9 @@
     -webkit-font-smoothing:none;
     text-rendering:geometricPrecision;
   }
-  /* katame_bg.xml: solid #050506 with three radial glows, same centres and radii */
-  body::before{
-    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-    background:
-      radial-gradient(circle 45vmin at 12% 10%, rgba(227,27,35,0.69), rgba(227,27,35,0)),
-      radial-gradient(circle 40vmin at 92% 88%, rgba(201,206,255,0.40), rgba(201,206,255,0)),
-      radial-gradient(circle 26vmin at 85% 45%, rgba(227,27,35,0.33), rgba(227,27,35,0));
-  }
+  /* the page ground: the red field with white light trails, drawn on #backdrop */
+  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg, rgba(5,5,6,0.46) 0%, rgba(5,5,6,0.54) 45%, rgba(5,5,6,0.62) 100%)}
   a{color:var(--red);text-decoration:none}
   a:hover{text-decoration:underline}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -113,6 +108,7 @@
 </head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
 <div class="wrap">
 
   <div class="hero">
@@ -406,11 +402,6 @@
   var ctx = cv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var STEP = 26;
-  var DRIFT = 5;
-  var DOT_INK = '201,206,255';
-  var SPARK = '227,27,35';
-
   var W = 0, H = 0;
   function fit(){
     W = cv.clientWidth; H = cv.clientHeight;
@@ -418,6 +409,44 @@
     cv.height = Math.round(H);
   }
 
+  /* ---- the ground: the app's own colours, easing one to the next over four minutes ---- */
+  var HUES = [
+    [227, 27, 35],    // #E31B23 colorPrimary, the brand red
+    [201, 206, 255],  // #C9CEFF colorTertiary, the lavender
+    [0, 106, 106],    // #006A6A brand_primary, the launcher teal
+    [185, 240, 239]   // #B9F0EF brand_primary_container, the pale
+  ];
+  var CYCLE = 240;    // seconds for a full pass through all four
+  var PEAK = 132;     // the brightest channel of the ground, so the text keeps its contrast
+
+  function lerp(a, b, f){ return a + (b - a) * f; }
+  function groundRGB(t){
+    var u = (t % CYCLE) / CYCLE * HUES.length;
+    var i = Math.floor(u) % HUES.length;
+    var j = (i + 1) % HUES.length;
+    var f = u - Math.floor(u);
+    f = f * f * (3 - 2 * f);            // ease in and out of each colour
+    return [lerp(HUES[i][0], HUES[j][0], f), lerp(HUES[i][1], HUES[j][1], f), lerp(HUES[i][2], HUES[j][2], f)];
+  }
+  function scaled(c, k){
+    var m = Math.max(c[0], c[1], c[2]) || 1;
+    var s = (PEAK * k) / m;
+    return 'rgb(' + Math.round(c[0] * s) + ',' + Math.round(c[1] * s) + ',' + Math.round(c[2] * s) + ')';
+  }
+  function ground(t){
+    var c = groundRGB(t);
+    var cx = 0.34 + Math.sin(t * 0.03) * 0.05;
+    var cy = 0.30 + Math.cos(t * 0.024) * 0.05;
+    var g = ctx.createRadialGradient(W * cx, H * cy, 0, W * cx, H * cy, Math.max(W, H) * 0.95);
+    g.addColorStop(0, scaled(c, 1));
+    g.addColorStop(0.45, scaled(c, 0.55));
+    g.addColorStop(1, scaled(c, 0.14));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ---- MapBackdrop: the drifting dot field ---- */
+  var STEP = 26, DRIFT = 5;
   function field(t){
     var drift = (t * DRIFT) % STEP;
     var cols = Math.floor(W / STEP) + 2;
@@ -430,16 +459,46 @@
         var near = 1 - Math.min(1, Math.abs(y - H * 0.55) / (H * 0.6));
         var a = Math.max(0, Math.min(1, (0.10 + 0.20 * swell) * (0.35 + 0.65 * near)));
         if (a <= 0.01) continue;
-        ctx.fillStyle = 'rgba(' + DOT_INK + ',' + (a * 0.55).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(201,206,255,' + (a * 0.50).toFixed(3) + ')';   // colorTertiary
         ctx.beginPath(); ctx.arc(x, y, 1.1, 0, 6.2832); ctx.fill();
         if (swell > 0.86){
-          ctx.fillStyle = 'rgba(' + SPARK + ',' + (a * 0.75).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(227,27,35,' + (a * 0.60).toFixed(3) + ')';   // colorPrimary
           ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.2832); ctx.fill();
         }
       }
     }
   }
 
+  /* ---- the white light trails ---- */
+  var trails = [
+    {p:[0.10,-0.10, 0.42,0.30, 0.30,0.72, 0.10,1.10], s:[0.031,0.024,0.019], a:[0.06,0.07,0.05], core:2.4, al:0.62},
+    {p:[-0.05,0.30, 0.35,0.36, 0.55,0.30, 1.05,0.10], s:[0.022,0.028,0.017], a:[0.07,0.05,0.06], core:2.0, al:0.54},
+    {p:[0.62,-0.10, 0.72,0.25, 0.58,0.70, 0.75,1.10], s:[0.026,0.020,0.030], a:[0.05,0.06,0.07], core:2.8, al:0.58},
+    {p:[-0.05,0.72, 0.30,0.62, 0.45,0.86, 1.05,0.70], s:[0.019,0.026,0.021], a:[0.05,0.06,0.05], core:2.2, al:0.50},
+    {p:[0.95,-0.05, 0.55,0.20, 0.80,0.55, 0.35,1.05], s:[0.017,0.023,0.028], a:[0.06,0.05,0.06], core:1.8, al:0.44},
+    {p:[0.30,1.10, 0.20,0.70, 0.60,0.55, 0.50,-0.10], s:[0.024,0.019,0.022], a:[0.05,0.06,0.05], core:1.6, al:0.38}
+  ];
+  function curve(t, tr){
+    var q = tr.p;
+    var p0 = {x: q[0] * W, y: q[1] * H};
+    var p1 = {x: (q[2] + Math.sin(t * tr.s[0]) * tr.a[0]) * W, y: (q[3] + Math.cos(t * tr.s[0] * 0.8) * tr.a[0]) * H};
+    var p2 = {x: (q[4] + Math.cos(t * tr.s[1]) * tr.a[1]) * W, y: (q[5] + Math.sin(t * tr.s[1] * 0.9) * tr.a[1]) * H};
+    var p3 = {x: q[6] * W, y: q[7] * H};
+    ctx.beginPath();
+    ctx.moveTo(p0.x, p0.y);
+    ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+  }
+  function trailsDraw(t){
+    for (var i = 0; i < trails.length; i++){
+      var tr = trails[i];
+      curve(t, tr); ctx.lineWidth = 34; ctx.strokeStyle = 'rgba(255,255,255,0.022)'; ctx.stroke();
+      curve(t, tr); ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(255,255,255,0.040)'; ctx.stroke();
+      curve(t, tr); ctx.lineWidth = 5;  ctx.strokeStyle = 'rgba(255,255,255,0.075)'; ctx.stroke();
+      curve(t, tr); ctx.lineWidth = tr.core; ctx.strokeStyle = 'rgba(255,255,255,' + tr.al + ')'; ctx.stroke();
+    }
+  }
+
+  /* ---- RouteView: the red route line travelling ---- */
   function road(){
     return [
       {x: -0.06 * W, y: 0.78 * H},
@@ -455,26 +514,21 @@
       y: m*m*m*p[0].y + 3*m*m*u*p[1].y + 3*m*u*u*p[2].y + u*u*u*p[3].y
     };
   }
-
   function route(t){
-    var p = road();
-    var N = 90, pts = [], k;
+    var p = road(), N = 90, pts = [], k;
     for (k = 0; k <= N; k++) pts.push(bez(p, k / N));
-
-    ctx.strokeStyle = 'rgba(' + SPARK + ',0.10)';
+    ctx.strokeStyle = 'rgba(227,27,35,0.16)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (k = 0; k <= N; k++){ if (k) ctx.lineTo(pts[k].x, pts[k].y); else ctx.moveTo(pts[k].x, pts[k].y); }
     ctx.stroke();
-
-    var u = (t % 3.6) / 3.6;
-    var tail = 0.16, head = u, from = Math.max(0, u - tail);
+    var u = (t % 3.6) / 3.6, tail = 0.16, from = Math.max(0, u - tail);
     for (k = 0; k < N; k++){
       var a0 = k / N, a1 = (k + 1) / N;
-      if (a1 < from || a0 > head) continue;
-      var f = 1 - (head - a1) / tail;
-      var al = 0.55 * Math.max(0, Math.min(1, f));
-      ctx.strokeStyle = 'rgba(' + SPARK + ',' + al.toFixed(3) + ')';
+      if (a1 < from || a0 > u) continue;
+      var f = 1 - (u - a1) / tail;
+      var al = 0.60 * Math.max(0, Math.min(1, f));
+      ctx.strokeStyle = 'rgba(227,27,35,' + al.toFixed(3) + ')';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.moveTo(pts[k].x, pts[k].y);
@@ -482,29 +536,37 @@
       ctx.stroke();
     }
     var hp = bez(p, u);
-    ctx.fillStyle = 'rgba(' + SPARK + ',0.75)';
+    ctx.fillStyle = 'rgba(227,27,35,0.80)';
     ctx.beginPath(); ctx.arc(hp.x, hp.y, 3, 0, 6.2832); ctx.fill();
   }
 
   var start = 0, last = 0;
   function frame(now){
     if (!start) start = now;
-    if (now - last < 40){ requestAnimationFrame(frame); return; }
+    if (now - last < 33){ requestAnimationFrame(frame); return; }
     last = now;
     var t = (now - start) / 1000;
     ctx.clearRect(0, 0, W, H);
+    ground(t);
     field(t);
+    trailsDraw(t);
     route(t);
     requestAnimationFrame(frame);
   }
 
+  function still(t){
+    ctx.clearRect(0, 0, W, H);
+    ground(t); field(t); trailsDraw(t); route(t);
+  }
+
   function render(){
     fit();
-    if (reduce){ ctx.clearRect(0, 0, W, H); field(12.4); route(1.8); return; }
+    ctx.lineCap = 'round';
+    if (reduce){ still(96); return; }
     requestAnimationFrame(frame);
   }
 
-  window.addEventListener('resize', function(){ fit(); if (reduce) render(); });
+  window.addEventListener('resize', function(){ fit(); if (reduce) still(96); });
   render();
 })();
 </script>
