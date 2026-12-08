@@ -34,9 +34,9 @@
   body::before{
     content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(circle at 12% 10%, rgba(227,27,35,0.69) 0%, rgba(227,27,35,0) 85%),
-      radial-gradient(circle at 92% 88%, rgba(201,206,255,0.40) 0%, rgba(201,206,255,0) 75%),
-      radial-gradient(circle at 85% 45%, rgba(227,27,35,0.33) 0%, rgba(227,27,35,0) 45%);
+      radial-gradient(circle 85vmin at 12% 10%, rgba(227,27,35,0.69), rgba(227,27,35,0)),
+      radial-gradient(circle 75vmin at 92% 88%, rgba(201,206,255,0.40), rgba(201,206,255,0)),
+      radial-gradient(circle 45vmin at 85% 45%, rgba(227,27,35,0.33), rgba(227,27,35,0));
   }
   a{color:var(--red);text-decoration:none}
   a:hover{text-decoration:underline}
