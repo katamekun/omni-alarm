@@ -32,7 +32,7 @@
   }
   /* katame_bg.xml: solid #050506 with three radial glows, same centres and radii */
   body::before{
-    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
     background:
       radial-gradient(circle 45vmin at 12% 10%, rgba(227,27,35,0.69), rgba(227,27,35,0)),
       radial-gradient(circle 40vmin at 92% 88%, rgba(201,206,255,0.40), rgba(201,206,255,0)),
@@ -41,6 +41,7 @@
   a{color:var(--red);text-decoration:none}
   a:hover{text-decoration:underline}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
   .wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
 
   /* ---------- hero ---------- */
@@ -111,6 +112,7 @@
 </style>
 </head>
 <body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <div class="hero">
@@ -394,6 +396,116 @@
       }
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var cv = document.getElementById('backdrop');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var STEP = 26;
+  var DRIFT = 5;
+  var DOT_INK = '201,206,255';
+  var SPARK = '227,27,35';
+
+  var W = 0, H = 0;
+  function fit(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W);
+    cv.height = Math.round(H);
+  }
+
+  function field(t){
+    var drift = (t * DRIFT) % STEP;
+    var cols = Math.floor(W / STEP) + 2;
+    var rows = Math.floor(H / STEP) + 2;
+    for (var j = 0; j < rows; j++){
+      var y = j * STEP - drift;
+      for (var i = 0; i < cols; i++){
+        var x = (i * STEP + Math.sin(j * 0.55 + t * 0.4) * STEP * 0.35) % (W + STEP);
+        var swell = Math.sin(i * 0.35 + j * 0.42 - t * 0.9);
+        var near = 1 - Math.min(1, Math.abs(y - H * 0.55) / (H * 0.6));
+        var a = Math.max(0, Math.min(1, (0.10 + 0.20 * swell) * (0.35 + 0.65 * near)));
+        if (a <= 0.01) continue;
+        ctx.fillStyle = 'rgba(' + DOT_INK + ',' + (a * 0.55).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, 1.1, 0, 6.2832); ctx.fill();
+        if (swell > 0.86){
+          ctx.fillStyle = 'rgba(' + SPARK + ',' + (a * 0.75).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 6.2832); ctx.fill();
+        }
+      }
+    }
+  }
+
+  function road(){
+    return [
+      {x: -0.06 * W, y: 0.78 * H},
+      {x: 0.30 * W, y: 0.30 * H},
+      {x: 0.68 * W, y: 0.86 * H},
+      {x: 1.06 * W, y: 0.34 * H}
+    ];
+  }
+  function bez(p, u){
+    var m = 1 - u;
+    return {
+      x: m*m*m*p[0].x + 3*m*m*u*p[1].x + 3*m*u*u*p[2].x + u*u*u*p[3].x,
+      y: m*m*m*p[0].y + 3*m*m*u*p[1].y + 3*m*u*u*p[2].y + u*u*u*p[3].y
+    };
+  }
+
+  function route(t){
+    var p = road();
+    var N = 90, pts = [], k;
+    for (k = 0; k <= N; k++) pts.push(bez(p, k / N));
+
+    ctx.strokeStyle = 'rgba(' + SPARK + ',0.10)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (k = 0; k <= N; k++){ if (k) ctx.lineTo(pts[k].x, pts[k].y); else ctx.moveTo(pts[k].x, pts[k].y); }
+    ctx.stroke();
+
+    var u = (t % 3.6) / 3.6;
+    var tail = 0.16, head = u, from = Math.max(0, u - tail);
+    for (k = 0; k < N; k++){
+      var a0 = k / N, a1 = (k + 1) / N;
+      if (a1 < from || a0 > head) continue;
+      var f = 1 - (head - a1) / tail;
+      var al = 0.55 * Math.max(0, Math.min(1, f));
+      ctx.strokeStyle = 'rgba(' + SPARK + ',' + al.toFixed(3) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(pts[k].x, pts[k].y);
+      ctx.lineTo(pts[k+1].x, pts[k+1].y);
+      ctx.stroke();
+    }
+    var hp = bez(p, u);
+    ctx.fillStyle = 'rgba(' + SPARK + ',0.75)';
+    ctx.beginPath(); ctx.arc(hp.x, hp.y, 3, 0, 6.2832); ctx.fill();
+  }
+
+  var start = 0, last = 0;
+  function frame(now){
+    if (!start) start = now;
+    if (now - last < 40){ requestAnimationFrame(frame); return; }
+    last = now;
+    var t = (now - start) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    field(t);
+    route(t);
+    requestAnimationFrame(frame);
+  }
+
+  function render(){
+    fit();
+    if (reduce){ ctx.clearRect(0, 0, W, H); field(12.4); route(1.8); return; }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', function(){ fit(); if (reduce) render(); });
+  render();
 })();
 </script>
 </body>
