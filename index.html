@@ -65,11 +65,20 @@
   .shots figcaption{font-size:13px;letter-spacing:.08em;color:var(--dim);margin-top:8px}
 
   .video{text-align:center}
+  .film{max-width:min(320px,80vw);margin:0 auto 34px}
+  .film.tight{max-width:min(230px,58vw)}
   video{
-    width:min(300px,74vw);height:auto;border-radius:12px;background:#111;
+    width:100%;height:auto;border-radius:12px;background:#111;
     display:block;margin:0 auto;
   }
   .video p{font-size:14px;color:var(--dim);margin:12px 0 0}
+  .video .label{font-size:15px;color:var(--fg);margin:14px 0 4px;letter-spacing:.1em}
+
+  /* ---------- the studio ---------- */
+  .credit{margin-top:60px;padding-top:34px;border-top:1px solid #242229;text-align:center}
+  .credit img{width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 16px;border-radius:14px}
+  .credit canvas{display:block;margin:0 auto;width:min(330px,82vw);height:auto}
+  .credit p{font-size:15px;color:var(--dim);margin:14px 0 0}
 
   ol.steps{margin:0;padding-left:24px}
   ol.steps li{margin:0 0 12px;font-size:16px}
@@ -119,13 +128,27 @@
   </section>
 
   <section class="video">
-    <h2><span>&#9632;</span> CLIP</h2>
-    <video id="clip" controls playsinline preload="metadata"
-           poster="images/16-ring.gif" width="300" height="534">
-      <source src="images/12-demo.mp4" type="video/mp4">
-      <a href="images/12-demo.mp4">Open the clip</a>
-    </video>
-    <p>12-second clip. <a href="images/12-demo.mp4">Open the mp4</a></p>
+    <h2><span>&#9632;</span> FILMS</h2>
+
+    <div class="film">
+      <video id="clip" controls playsinline preload="metadata"
+             poster="images/3-places-poster.png" width="320" height="569">
+        <source src="images/4-places-clip.mp4" type="video/mp4">
+        <a href="images/4-places-clip.mp4">Open the Places film</a>
+      </video>
+      <p class="label">PLACES</p>
+      <p>Pick the spot on the map, choose the radius, and the alarm rings when you arrive. 12 seconds.<br><a href="images/4-places-clip.mp4">Open the mp4</a></p>
+    </div>
+
+    <div class="film tight">
+      <video controls playsinline preload="metadata"
+             poster="images/16-ring.gif" width="230" height="409">
+        <source src="images/12-demo.mp4" type="video/mp4">
+        <a href="images/12-demo.mp4">Open the clip</a>
+      </video>
+      <p class="label">THE ALARM</p>
+      <p>Set the spot, pick the radius. 12 seconds. <a href="images/12-demo.mp4">Open the mp4</a></p>
+    </div>
   </section>
 
   <section>
@@ -138,7 +161,13 @@
     <p class="note">Not on Google Play yet, so it installs from the APK.</p>
   </section>
 
-  <footer>BUILT BY <b>KATAME</b></footer>
+  <section class="credit">
+    <img src="images/3-icon.png" alt="Katame">
+    <canvas id="creditmark" width="990" height="60" role="img" aria-label="Built by Katame"></canvas>
+    <p>OMNI ALARM is a Katame app.</p>
+  </section>
+
+  <footer>OMNI ALARM &middot; <a href="https://github.com/katamekun/omni-alarm/releases">RELEASES</a></footer>
 </div>
 
 <script>
@@ -303,6 +332,32 @@
     }
   }
 
+  // the studio mark, drawn with the same 5x5 dots and held still
+  function drawCredit(){
+    var cc = document.getElementById('creditmark');
+    if (!cc || !cc.getContext) return;
+    var g2 = cc.getContext('2d');
+    var text = "BUILT BY KATAME";
+    var cols = text.length * 5 + (text.length - 1);
+    var cell = cc.width / cols;
+    g2.clearRect(0, 0, cc.width, cc.height);
+    var y0 = (cc.height - cell * 4) / 2 - cell * 0.5;
+    for (var ci = 0; ci < text.length; ci++){
+      var gl = G[text.charAt(ci)];
+      if (!gl) continue;
+      for (var r = 0; r < 5; r++){
+        for (var c = 0; c < 5; c++){
+          if (gl[r].charAt(c) === '1'){
+            g2.fillStyle = CREDIT;
+            g2.beginPath();
+            g2.arc((ci * 6 + c) * cell + cell / 2, y0 + r * cell + cell / 2, cell * 0.40, 0, Math.PI * 2);
+            g2.fill();
+          }
+        }
+      }
+    }
+  }
+
   var start = 0;
   function frame(now){
     if (!start) start = now;
@@ -322,6 +377,7 @@
   if (document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){}); }
   window.addEventListener('resize', function(){ fit(); if (reduce) draw(1, 0); });
   render();
+  drawCredit();
 
   // the clip: keep it light until someone presses play
   var clip = document.getElementById('clip');
