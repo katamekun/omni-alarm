@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://katamekun.github.io/omni-alarm/sitemap.xml
