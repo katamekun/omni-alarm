@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMNI ALARM - Android alarms that ring when you arrive</title>
+<meta name="description" content="Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time. Download the APK.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/3-icon.png">
+<style>
+  :root{
+    --bg:#0A090C; --fg:#ECECF0; --red:#E31B23; --dim:#9a9aa3;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:var(--mono);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:8px 0 28px}
+  .ring{width:190px;height:190px;margin:0 auto 4px;display:block}
+  .ring .dotted{transform-origin:100px 100px;animation:spin 14s linear infinite}
+  .ring .scan{animation:scan 3.2s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes scan{
+    0%{transform:translateY(-58px);opacity:0}
+    15%{opacity:1}
+    85%{opacity:1}
+    100%{transform:translateY(58px);opacity:0}
+  }
+  .hero h1{
+    font-size:clamp(34px,9vw,64px);
+    margin:0 0 10px;
+    letter-spacing:.12em;
+    font-weight:700;
+    text-transform:uppercase;
+    color:var(--fg);
+    text-shadow:0 0 0 var(--red);
+    filter:drop-shadow(3px 3px 0 var(--red));
+  }
+  .tag{
+    color:var(--dim); font-size:15px; max-width:520px; margin:0 auto 26px;
+  }
+  .dl{display:inline-block;line-height:0;transition:transform .12s ease}
+  .dl:hover{transform:translateY(-2px)}
+  .dl img{width:min(420px,86vw);height:auto;image-rendering:pixelated}
+  .under{margin:14px 0 0;font-size:12.5px;color:var(--dim);letter-spacing:.06em}
+
+  /* ---------- sections ---------- */
+  section{margin-top:52px}
+  h2{
+    font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg);
+    margin:0 0 18px;display:flex;align-items:center;gap:12px;
+  }
+  h2::after{content:"";flex:1;height:1px;background:#232228}
+  h2 span{color:var(--red)}
+
+  .shots{
+    display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;
+    scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+  }
+  .shots img{
+    height:260px;width:auto;border:1px solid #232228;border-radius:8px;flex:0 0 auto;
+    background:#111;
+  }
+  .shots figure{margin:0;text-align:center}
+  .shots figcaption{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+
+  .video{text-align:center}
+  .video a{display:inline-block;line-height:0}
+  .video img{width:min(300px,70vw);height:auto;border-radius:12px}
+  .video p{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin:0 0 12px;font-size:14.5px}
+  ol.steps code{
+    background:#161519;border:1px solid #232228;border-radius:4px;padding:1px 6px;font-size:13px;
+  }
+  .note{font-size:12.5px;color:var(--dim);margin-top:6px}
+
+  footer{
+    margin-top:64px;padding-top:18px;border-top:1px solid #232228;
+    text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  }
+  footer b{color:var(--red);font-weight:600}
+
+  @media (max-width:520px){
+    .shots img{height:210px}
+    .ring{width:150px;height:150px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Omni Alarm ring">
+      <circle cx="100" cy="100" r="72" fill="none" stroke="#ECECF0" stroke-width="3"
+              stroke-dasharray="2 10" stroke-linecap="round" opacity="0.85" class="dotted"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="#E31B23" stroke-width="4"
+              stroke-dasharray="150 302" stroke-linecap="round"/>
+      <g class="scan">
+        <line x1="52" y1="100" x2="148" y2="100" stroke="#E31B23" stroke-width="2" opacity="0.9"/>
+        <line x1="60" y1="100" x2="140" y2="100" stroke="#E31B23" stroke-width="6" opacity="0.15"/>
+      </g>
+    </svg>
+
+    <h1>Omni Alarm</h1>
+    <p class="tag">Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.</p>
+
+    <a class="dl" href="https://github.com/katamekun/omni-alarm/releases/download/v1.0.39/omni-alarm-1.0.39-vc39-signed-b8e50566.apk">
+      <img src="images/15-download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB">
+    </a>
+    <p class="under">Direct APK &middot; <a href="https://github.com/katamekun/omni-alarm/releases/latest">release notes</a></p>
+  </div>
+
+  <section>
+    <h2><span>&#9632;</span> Screenshots</h2>
+    <div class="shots">
+      <figure><img src="images/4-shot-1-alarms.png" alt="Alarm list"><figcaption>Alarms</figcaption></figure>
+      <figure><img src="images/5-shot-2-ringing.png" alt="Alarm ringing"><figcaption>Ringing</figcaption></figure>
+      <figure><img src="images/6-shot-3-places.png" alt="Places"><figcaption>Places</figcaption></figure>
+      <figure><img src="images/7-shot-4-message.png" alt="Message trigger"><figcaption>Message trigger</figcaption></figure>
+      <figure><img src="images/8-shot-5-reminders.png" alt="Reminders"><figcaption>Reminders</figcaption></figure>
+      <figure><img src="images/9-shot-6-tasks.png" alt="Tasks"><figcaption>Tasks</figcaption></figure>
+      <figure><img src="images/10-shot-7-stats.png" alt="Stats"><figcaption>Stats</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="video">
+    <h2><span>&#9632;</span> Clip</h2>
+    <a href="images/12-demo.mp4"><img src="images/16-ring.gif" alt="Play the OMNI ALARM clip"></a>
+    <p>12-second promo clip. Tap it to play.</p>
+  </section>
+
+  <section>
+    <h2><span>&#9632;</span> Install</h2>
+    <ol class="steps">
+      <li>Download the <code>.apk</code> with the button above.</li>
+      <li>Open the file on your phone and allow installs from this source when Android asks.</li>
+      <li>Install, open OMNI ALARM, and allow notifications so alarms can ring.</li>
+    </ol>
+    <p class="note">Not on Google Play yet, so it installs from the APK.</p>
+  </section>
+
+  <footer>Built by <b>Katame</b></footer>
+</div>
+</body>
+</html>
