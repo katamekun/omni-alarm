@@ -80,7 +80,7 @@
   .meta dt{font-size:11px;letter-spacing:.20em;color:var(--dim)}
   .meta dd{margin:5px 0 0;font-size:16px}
   .hero-mark{display:flex;align-items:center;justify-content:center}
-  #splash{display:block;width:100%;max-width:430px;aspect-ratio:1 / 0.92;height:auto}
+  #splash{display:block;width:100%;max-width:460px;aspect-ratio:1 / 0.82;height:auto}
 
   /* ---------- sections ---------- */
   section{padding:54px 0}
@@ -194,7 +194,7 @@
     </div>
     <div class="hero-mark">
       <h2 class="sr">OMNI ALARM launch animation</h2>
-      <canvas id="splash" role="img" aria-label="OMNI ALARM launch animation: twelve dots draw the ring, the red route line crosses it, and the name fills in"></canvas>
+      <canvas id="splash" data-mark="1" role="img" aria-label="OMNI ALARM launch animation: twelve dots draw the ring, the red route line crosses it, and the name fills in"></canvas>
     </div>
   </section>
 
@@ -265,6 +265,7 @@
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext('2d');
   var RED = '#E31B23', WHITE = '#ECECF0', CREDIT = '#9A9AA4';
+  var MARK_ONLY = cv.getAttribute('data-mark') === '1';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var G = {
@@ -324,8 +325,8 @@
   function draw(t, fo){
     var al = 1 - fo;
     ctx.clearRect(0, 0, W, H);
-    var m = Math.min(W, H) * 0.34;
-    var cx = W / 2, cy = H * 0.40;
+    var m = Math.min(W, H) * (MARK_ONLY ? 0.52 : 0.34);
+    var cx = W / 2, cy = H * (MARK_ONLY ? 0.50 : 0.40);
     var rr = m * 0.30, dotR = m * 0.040;
 
     for (var i = 0; i < 12; i++){
@@ -358,7 +359,7 @@
     }
 
     var name = "OMNI ALARM";
-    if (t > tName){
+    if (!MARK_ONLY && t > tName){
       var cols = name.length * 5 + (name.length - 1);
       var cell = (W * 0.84) / cols;
       var y0 = H * 0.62;
