@@ -1,7 +1,7 @@
 {
-  "versionCode": 57,
-  "versionName": "1.0.57",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.57/omni-alarm-1.0.57-vc57-signed.apk",
+  "versionCode": 58,
+  "versionName": "1.0.58",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.58/omni-alarm-1.0.58-vc58-signed.apk",
   "bytes": 8921342,
-  "notes": "Motion and accessibility: the app follows the phone's reduced motion setting, and screen readers no longer announce decorative icons or a stray arrow. Rows walk in the order they are printed."
+  "notes": "The ring screen's clock is announced as a time in words in both languages, and the last read of the design overhaul: one type scale, one spacing grid, one set of shapes across every screen."
 }
