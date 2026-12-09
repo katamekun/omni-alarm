@@ -1,7 +1,7 @@
 {
-  "versionCode": 59,
-  "versionName": "1.0.59",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.59/omni-alarm-1.0.59-vc59-signed.apk",
-  "bytes": 8929534,
-  "notes": "The supporters page now reads its list from a hosted file: add a Facebook profile link and the page shows that person's name and picture. The last list is kept on the phone, so the page still fills in with no internet."
+  "versionCode": 60,
+  "versionName": "1.0.60",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.60/omni-alarm-1.0.60-vc60-signed.apk",
+  "bytes": 8925494,
+  "notes": "Security hardening: no notification content in logs, app data no longer included in cloud backup, boot receiver no longer exported, update checks require https end to end, explicit no-cleartext network policy."
 }
