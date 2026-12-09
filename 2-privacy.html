@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>OMNI ALARM - Privacy Policy</title>
+<meta name="description" content="How OMNI ALARM handles your data: no account, alarms, places, tasks and settings stay on your phone, and exactly what Firebase Analytics records and does not.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="images/3-icon.png">
+<style>
+  @font-face{
+    font-family:"DotMatrix";
+    src:url("images/2-dotmatrix.ttf") format("truetype");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  :root{
+    /* the app's Sky theme, values/themes_*.xml: background #F2F8FE, surface #F2F8FE,
+       card #E6F0F9, primary #0A7BD6, on-accent #FFFFFF, accent text on background #075DA2.
+       The ink and the derived neutrals are mixed from the app's own on-colour, not invented. */
+    --ground:#F2F8FE;
+    --surface:#E6F0F9;
+    --card-high:#DFEAF5;
+    --fg:#0A0A0C;
+    --dim:color-mix(in srgb, #0A0A0C 68%, #F2F8FE);
+    --line:color-mix(in srgb, #0A0A0C 14%, #F2F8FE);
+    --accent:#0A7BD6;
+    --accent-fill:color-mix(in srgb, var(--accent) 90%, #0A0A0C);
+    --accent-text:#075DA2;
+    --on-accent:#FFFFFF;
+    --hair:color-mix(in srgb, #0A0A0C 12%, transparent);
+    --hair-soft:color-mix(in srgb, #0A0A0C 7%, transparent);
+    --hair-strong:color-mix(in srgb, #0A0A0C 22%, transparent);
+    --glass:color-mix(in srgb, #F2F8FE 84%, transparent);
+    --dot:"DotMatrix", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --maxw:1060px;
+    --page:1280px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ground); color:var(--fg);
+    font-family:var(--dot); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:none;
+    min-width:var(--page);
+  }
+  /* the app's dot field, drawn in CSS so the page needs no script */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background-image:radial-gradient(color-mix(in srgb, #0A0A0C 9%, transparent) 1px, transparent 1px);
+    background-size:26px 26px; background-position:0 0;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 78% 6%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--ground) 62%, transparent) 0%, color-mix(in srgb, var(--ground) 78%, transparent) 45%, color-mix(in srgb, var(--ground) 90%, transparent) 100%);
+  }
+  a{color:var(--accent-text);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .top{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:14px 22px;
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hair-soft);
+  }
+  .mark{font-size:15px;letter-spacing:.24em;color:var(--fg)}
+  .mark:hover{text-decoration:none;color:var(--accent-text)}
+  .pill{
+    font-size:13px;letter-spacing:.14em;color:var(--on-accent);background:var(--accent-fill);
+    padding:10px 18px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 0 22px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .pill:hover{text-decoration:none;background:color-mix(in srgb, var(--accent-fill) 84%, #0A0A0C)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  .head-block{padding:64px 0 34px;border-bottom:1px solid var(--hair)}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--dim);margin:0}
+  h1{
+    font-size:76px; line-height:.96; letter-spacing:.01em;
+    margin:14px 0 18px; font-weight:400;
+  }
+  .lede{font-size:17px;line-height:1.7;max-width:58ch;margin:0;color:var(--fg)}
+  .meta{display:flex;gap:34px;margin:30px 0 0;padding:0;flex-wrap:wrap}
+  .meta div{margin:0}
+  .meta dt{font-size:11px;letter-spacing:.20em;color:var(--dim)}
+  .meta dd{margin:4px 0 0;font-size:15px}
+
+  section{padding:44px 0;border-bottom:1px solid var(--hair-soft)}
+  section:last-of-type{border-bottom:0}
+  .head{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+  .head h2{font-size:15px;letter-spacing:.24em;font-weight:400;margin:0;color:var(--fg);white-space:nowrap}
+  .head .dot{width:9px;height:9px;background:var(--accent);display:block;flex:0 0 auto}
+  .head .rule{flex:1;height:1px;background:var(--hair)}
+  .body{max-width:74ch}
+  .body p{margin:0 0 16px}
+  .body p:last-child{margin-bottom:0}
+  .body strong{font-weight:400;color:var(--fg)}
+
+  ul.list{margin:0 0 16px;padding:0;list-style:none}
+  ul.list li{position:relative;padding-left:22px;margin:0 0 11px}
+  ul.list li:last-child{margin-bottom:0}
+  ul.list li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:7px;height:7px;background:var(--accent);display:block;
+  }
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 0}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:24px 26px}
+  .card h3{font-size:12px;letter-spacing:.20em;font-weight:400;margin:0 0 14px;color:var(--fg)}
+  .card ul.list li{font-size:15.5px;line-height:1.55}
+  .card.no h3{color:var(--dim)}
+
+  .note{
+    margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--accent);
+    background:color-mix(in srgb, var(--accent) 6%, transparent);font-size:15.5px;line-height:1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){ :root{animation:none} }
+
+  footer{
+    border-top:1px solid var(--hair);
+    padding:22px;max-width:var(--maxw);margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.16em;color:var(--dim);
+  }
+
+
+</style>
+</head>
+<body>
+<script>
+/* The site wears the app's Sky theme. The accent still breathes the way it did before,
+   but only between the two blues Sky itself defines: its primary #0A7BD6 and the
+   accent-text #075DA2 it uses on this background. Five seconds on each, eased.
+   Reduced motion holds the primary still. */
+(function(){
+  var PAIR = ["#0A7BD6", "#075DA2"];
+  var HOLD = 5000, EASE = 600;
+  var root = document.documentElement;
+  function hex(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  var A = hex(PAIR[0]), B = hex(PAIR[1]);
+  function css(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+  var last = '';
+  function apply(c){ var s = css(c); if (s === last) return; last = s; root.style.setProperty('--accent', s); }
+  apply(A);
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;
+  var toB = true, start = performance.now();
+  function tick(now){
+    if (mq && mq.matches){ apply(A); requestAnimationFrame(tick); return; }
+    var el = now - start;
+    if (el < HOLD) apply(toB ? A : B);
+    else if (el < HOLD + EASE){
+      var f = (el - HOLD) / EASE; f = f * f * (3 - 2 * f);
+      var from = toB ? A : B, to = toB ? B : A;
+      apply([from[0]+(to[0]-from[0])*f, from[1]+(to[1]-from[1])*f, from[2]+(to[2]-from[2])*f]);
+    } else { toB = !toB; start = now; apply(toB ? A : B); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<header class="top">
+  <a class="mark" href="./">OMNI ALARM</a>
+  <a class="pill" href="https://github.com/katamekun/omni-alarm/releases/latest">GET THE APK</a>
+</header>
+
+<main>
+  <div class="head-block">
+    <p class="eyebrow">OMNI ALARM &middot; ANDROID</p>
+    <h1>PRIVACY</h1>
+    <p class="lede">What OMNI ALARM does with your data, in plain words. No account, no sign in, no ads. Your alarms, places, tasks and settings stay on your phone.</p>
+    <dl class="meta">
+      <div><dt>LAST UPDATED</dt><dd>9 December 2026</dd></div>
+      <div><dt>APPLIES TO</dt><dd>OMNI ALARM for Android</dd></div>
+      <div><dt>BUILT BY</dt><dd>Katame</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>NO ACCOUNT</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>There is no account and no sign in. The app never asks for your name, your email or a phone number, and it does not keep a profile of you anywhere.</p>
+      <p>Nothing in the app is sold, and nothing about you is shared with anyone for advertising.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>WHAT STAYS ON YOUR PHONE</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Your alarms, place alarms, reminders, tasks, your streak and your settings are stored on your phone, in the app's own storage. They are not uploaded to us and we cannot see them.</p>
+      <p>A backup file is written only when you ask for one, and it goes wherever you choose to save it. Until you share that file, it stays with you.</p>
+      <p>Deleting the app deletes its data from your phone.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>LOCATION</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Location is used on the phone, to ring your place alarms and to show where you are on the map. Your position is not sent to us.</p>
+      <p>Two things do leave the phone, and only when you use them:</p>
+      <ul class="list">
+        <li><strong>Place search.</strong> If you look for a place by name, the words you type are sent to OpenStreetMap's Nominatim and Photon search services to find it.</li>
+        <li><strong>The map.</strong> Map tiles are loaded from Esri ArcGIS, and your coordinates go along with those requests, as they do with any map.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>WEATHER</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>If you turn on weather aware alarms, the coordinates of that place alarm are sent to Open-Meteo to get the forecast for that spot. Nothing else is sent, and it happens only for alarms where you asked for it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>NOTIFICATIONS</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>If you turn on the message trigger, the app reads notifications from the apps you choose, so it can match a contact or a keyword you set and ring. That reading happens on the phone. The notification text is not stored and is not sent anywhere.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>CAMERA AND MICROPHONE</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Both are used only by alarm challenges, to scan a code or to listen for a sound when you switch an alarm off. Nothing is recorded, stored or uploaded.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>HOW THE APP MEASURES ITSELF</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>The app uses Google Firebase Analytics, a service run by Google, to see how the app is used so that the parts causing trouble can be fixed. The app sends no events of its own. Firebase records only its own standard automatic ones.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>WHAT FIREBASE RECORDS</h3>
+        <ul class="list">
+          <li>When the app is opened, including the first launch after an install or a reinstall</li>
+          <li>When a session starts, and while the app stays in use</li>
+          <li>When the app or the Android system is updated</li>
+          <li>When the app is uninstalled, only where the store reports it</li>
+          <li>Which screen of the app is open, by its technical name</li>
+          <li>Along with those: an app instance identifier, the device model, the Android version, the app version, the language, and an approximate location worked out from the IP address</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>WHAT IT DOES NOT RECORD</h3>
+        <ul class="list">
+          <li>The contents of your alarms, reminders or tasks</li>
+          <li>The names of your contacts, or the keywords you set</li>
+          <li>The places and locations you save</li>
+          <li>Your name, your email, or any account</li>
+          <li>Your advertising ID, which is switched off in the app</li>
+        </ul>
+      </div>
+    </div>
+    <div class="body">
+      <p class="note">Google handles that data as the analytics provider. Nothing collected this way is sold, and nothing is shared with anyone else. There is no switch in the app that turns analytics off. If you want the analytics for your install removed, email <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a> and it will be deleted.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>GETTING IN TOUCH</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Apart from the analytics above, and the map, place search and weather requests you trigger, the app does not collect your name, your email, your contacts or any identifier.</p>
+      <p>If anything here is unclear, or you want your data removed, write to <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>OMNI ALARM</span>
+  <span><a href="./">HOME</a> &middot; <a href="https://github.com/katamekun/omni-alarm/releases">RELEASES</a> &middot; <a href="https://github.com/katamekun/omni-alarm">SOURCE</a></span>
+</footer>
+
+</body>
+</html>
