@@ -1,7 +1,7 @@
 {
-  "versionCode": 56,
-  "versionName": "1.0.56",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.56/omni-alarm-1.0.56-vc56-signed.apk",
+  "versionCode": 57,
+  "versionName": "1.0.57",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.57/omni-alarm-1.0.57-vc57-signed.apk",
   "bytes": 8921342,
-  "notes": "The stats screen, the today widget and the dialogs now use the same spacing, type scale and shapes as the rest of the app. No feature changed."
+  "notes": "Motion and accessibility: the app follows the phone's reduced motion setting, and screen readers no longer announce decorative icons or a stray arrow. Rows walk in the order they are printed."
 }
