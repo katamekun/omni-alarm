@@ -1,0 +1,17 @@
+# Supporters list for the OMNI ALARM app.
+#
+# One supporter per line. A line is only their Facebook profile link:
+#
+#   https://www.facebook.com/someone
+#
+# The app reads the name and the picture the profile publishes for sharing
+# (og:title and og:image). A profile that hides itself from logged-out visitors
+# can be pinned in the same line, with pipes:
+#
+#   https://www.facebook.com/someone | Name as you want it shown | https://example.com/photo.jpg
+#
+# Either part after the link may be left out. Lines starting with # are ignored.
+# Order in this file is the order on the page.
+
+https://www.facebook.com/hsam.albstany.2025
+https://www.facebook.com/profile.php?id=61597445819070
