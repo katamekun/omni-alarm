@@ -416,6 +416,423 @@
       ctx.globalAlpha = 1;
       dot(cx, cy, m * 0.050 * s, RED, al);
     }
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMNI ALARM - Android alarms that ring when you arrive</title>
+<meta name="description" content="Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time. Download the APK.">
+<meta name="color-scheme" content="dark">
+<meta name="google-site-verification" content="oieq9LBxfFUJRd6wtkUa5fzGrKKP9aZDd1NkhHX0Qkg" />
+<link rel="icon" href="images/3-icon.png">
+<style>
+  @font-face{
+    font-family:"DotMatrix";
+    src:url("images/2-dotmatrix.ttf") format("truetype");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  :root{
+    /* the app's Katame theme, values/themes_katame.xml */
+    --ground:#050506;      /* alarm_bg, katame_bg.xml base */
+    --surface:#0B0B0D;     /* t_katame_surface */
+    --fg:#ECECF0;          /* t_katame_on_surface */
+    --dim:#CFCFD6;         /* t_katame_on_surface_variant */
+    --line:#2A2A2E;        /* t_katame_surface_variant */
+    --red:#E31B23;         /* t_katame_primary */
+    --dot:"DotMatrix", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --maxw:1060px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ground); color:var(--fg);
+    font-family:var(--dot); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:none;
+  }
+  #backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+  .scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg, rgba(5,5,6,0.46) 0%, rgba(5,5,6,0.54) 45%, rgba(5,5,6,0.64) 100%)}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:14px 22px;
+    background:rgba(5,5,6,0.55);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.07);
+  }
+  .mark{font-size:15px;letter-spacing:.24em;color:var(--fg)}
+  .mark:hover{text-decoration:none;color:var(--red)}
+  .pill{
+    font-size:13px;letter-spacing:.14em;color:#fff;background:var(--red);
+    padding:10px 18px;border-radius:999px;white-space:nowrap;
+  }
+  .pill:hover{text-decoration:none;background:#F0262E}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:40px;align-items:center;padding:74px 0 40px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--dim);margin:0}
+  h1{
+    font-size:clamp(46px,7.4vw,88px); line-height:.96; letter-spacing:.01em;
+    margin:14px 0 22px; font-weight:400;
+  }
+  .lede{font-size:18px;line-height:1.7;max-width:42ch;margin:0;color:var(--fg)}
+  .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+  .dl{display:inline-block;line-height:0}
+  .dl img{width:min(330px,72vw);height:auto;image-rendering:pixelated;transition:transform .12s ease}
+  .dl:hover img{transform:translateY(-2px)}
+  .ghost{
+    font-size:12px;letter-spacing:.16em;color:var(--fg);
+    border:1px solid rgba(255,255,255,.20);padding:12px 16px;border-radius:999px;
+  }
+  .ghost:hover{text-decoration:none;border-color:var(--red);color:var(--red)}
+  .meta{display:flex;gap:30px;margin:36px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.10)}
+  .meta dt{font-size:11px;letter-spacing:.20em;color:var(--dim)}
+  .meta dd{margin:5px 0 0;font-size:16px}
+  .hero-mark{display:flex;align-items:center;justify-content:center}
+  #splash{display:block;width:100%;max-width:460px;aspect-ratio:1 / 0.82;height:auto}
+
+  /* ---------- sections ---------- */
+  section{padding:62px 0}
+  .head{display:flex;align-items:center;gap:12px;margin:0 0 26px}
+  .head h2{font-size:15px;letter-spacing:.24em;font-weight:400;margin:0;color:var(--fg);white-space:nowrap}
+  .head .dot{width:9px;height:9px;background:var(--red);display:block;flex:0 0 auto}
+  .head .rule{flex:1;height:1px;background:rgba(255,255,255,.10)}
+
+  /* screenshots */
+  .rail{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:2px 0 18px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .rail figure{scroll-snap-align:start;margin:0;flex:0 0 auto}
+  .rail img{
+    height:310px;width:auto;display:block;border-radius:14px;
+    border:1px solid rgba(255,255,255,.09);background:var(--surface);
+  }
+  .rail figcaption{font-size:11px;letter-spacing:.14em;color:var(--dim);margin-top:11px;white-space:nowrap}
+
+  /* films */
+  .films-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+  .tab{
+    font-family:var(--dot);font-size:11px;letter-spacing:.18em;color:var(--dim);line-height:1;
+    background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    padding:10px 15px;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;
+    transition:color .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .tab:hover{color:var(--fg);border-color:rgba(255,255,255,.32)}
+  .tab[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .films-count{margin-left:auto;font-size:10.5px;letter-spacing:.16em;color:var(--dim)}
+
+  .film-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .film{
+    background:var(--surface);border:1px solid rgba(255,255,255,.09);border-radius:16px;
+    padding:9px 9px 13px;display:flex;flex-direction:column;gap:11px;min-width:0;
+  }
+  .stage{position:relative;display:block;width:100%;aspect-ratio:9 / 16;border-radius:11px;overflow:hidden;background:#0A0A0C;outline:1px solid rgba(255,255,255,.07);outline-offset:-1px}
+  .stage img,.stage video{width:100%;height:100%;object-fit:cover;display:block}
+  .stage > button{
+    position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage > button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .play{
+    position:relative;z-index:1;width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.60);background:rgba(5,5,6,.42);
+    display:flex;align-items:center;justify-content:center;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .play::after{content:"";border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:3px}
+  .stage > button:hover .play{transform:scale(1.06);border-color:#fff;background:rgba(227,27,35,.55)}
+  .stage > button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .stage .fail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:.14em;color:var(--dim);padding:14px}
+  .film .cap{display:flex;flex-direction:column;gap:10px;padding:0 2px;min-width:0}
+  .film .cap h3{font-size:11.5px;letter-spacing:.15em;margin:0;font-weight:400;color:var(--fg);line-height:1.5;min-height:3em}
+  .film .cap h3[dir="rtl"]{letter-spacing:0;font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;font-size:13px;line-height:1.65}
+  .film .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .seg{display:flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+  .seg button{font-family:var(--dot);font-size:9.5px;letter-spacing:.12em;color:var(--dim);background:none;border:0;padding:6px 9px;cursor:pointer;line-height:1;min-height:26px;display:inline-flex;align-items:center;justify-content:center}
+  .seg button+button{border-left:1px solid rgba(255,255,255,.14)}
+  .seg button[aria-pressed="true"]{background:rgba(227,27,35,.92);color:#fff}
+  .seg button:hover{color:var(--fg)}
+  .seg button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .film .len{font-size:9.5px;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+
+  /* reels: the two story films, wider cards in a sideways row */
+  .reel-rail{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 8px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent);
+  }
+  .reel-rail::-webkit-scrollbar{display:none}
+  .reel-rail .film{flex:0 0 auto;width:min(300px,68vw);scroll-snap-align:start}
+  .reel .cap h3 + h3{margin-top:3px}
+  .reel .tag{font-size:9.5px;letter-spacing:.14em;color:var(--red)}
+
+  /* install */
+  .card{background:var(--surface);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:28px 30px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;padding-left:40px;margin:0 0 20px;
+    font-size:16px;line-height:1.6;
+  }
+  ol.steps li:last-child{margin-bottom:0}
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:0;
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--red);color:var(--red);
+    font-size:13px;display:flex;align-items:center;justify-content:center;
+  }
+  ol.steps code{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:15px}
+  .note{font-size:14px;color:var(--dim);margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+
+  /* studio */
+  .studio{text-align:center;padding:66px 0 40px}
+  .studio img{width:54px;height:54px;border-radius:14px;display:block;margin:0 auto 18px}
+  .studio canvas{display:block;margin:0 auto;width:min(300px,78vw);height:auto}
+  .studio p{font-size:15px;color:var(--dim);margin:16px 0 0}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,.09);
+    padding:22px;max-width:var(--maxw);margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.16em;color:var(--dim);
+  }
+
+  /* ---------- phone ---------- */
+  @media (max-width:880px){
+    .top{padding:10px 15px;gap:10px}
+    .mark{font-size:13px;letter-spacing:.18em}
+    .pill{font-size:11px;letter-spacing:.12em;padding:9px 14px}
+    main{padding:0 16px}
+    .hero{grid-template-columns:1fr;gap:14px;padding:12px 0 6px;text-align:left}
+    .hero-mark{order:-1;justify-content:center}
+    #splash{max-width:230px;aspect-ratio:1 / 0.72;margin:0 auto;--mark:0.92}
+    .eyebrow{font-size:10.5px;letter-spacing:.22em}
+    h1{font-size:clamp(34px,11.2vw,52px);line-height:.98;margin:10px 0 14px}
+    .lede{font-size:16px;line-height:1.62;max-width:none}
+    .cta{margin-top:20px;gap:10px;flex-direction:column;align-items:center}
+    .dl{width:100%;max-width:400px}
+    .dl img{width:100%;height:auto}
+    .ghost{font-size:11px;padding:11px 18px;letter-spacing:.14em;align-self:center}
+    .meta{gap:18px;margin-top:20px;padding-top:14px}
+    .meta dt{font-size:10px}
+    .meta dd{font-size:15px}
+    section{padding:38px 0}
+    .rail img{height:240px}
+    .film-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .film{padding:7px 7px 11px;border-radius:14px;gap:9px}
+    .film .cap h3{font-size:10px;letter-spacing:.11em;min-height:3em}
+    .film .cap h3[dir="rtl"]{font-size:11.5px}
+    .play{width:36px;height:36px}
+    .seg button{padding:9px 12px;font-size:9.5px;min-height:34px}
+    .tab{padding:12px 15px;min-height:42px;font-size:10.5px;letter-spacing:.14em}
+    .films-count{margin-left:0;width:100%;order:3;margin-top:4px}
+    .card{padding:22px}
+    ol.steps li{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .dl img{transition:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="mark" href="#top">OMNI ALARM</a>
+  <a class="pill" href="https://github.com/katamekun/omni-alarm/releases/download/v1.0.39/omni-alarm-1.0.39-vc39-signed-b8e50566.apk">GET THE APK</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ANDROID &middot; PLACE ALARMS</p>
+      <h1>OMNI<br>ALARM</h1>
+      <p class="lede">Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.</p>
+      <div class="cta">
+        <a class="dl" href="https://github.com/katamekun/omni-alarm/releases/download/v1.0.39/omni-alarm-1.0.39-vc39-signed-b8e50566.apk">
+          <img fetchpriority="high" decoding="async" width="625" height="160" src="images/15-download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB">
+        </a>
+        <a class="ghost" href="https://github.com/katamekun/omni-alarm/releases/latest">RELEASE NOTES</a>
+      </div>
+      <dl class="meta">
+        <div><dt>VERSION</dt><dd>1.0.39</dd></div>
+        <div><dt>SIZE</dt><dd>8.4 MB</dd></div>
+        <div><dt>FORMAT</dt><dd>APK</dd></div>
+      </dl>
+    </div>
+    <div class="hero-mark">
+      <h2 class="sr">OMNI ALARM launch animation</h2>
+      <canvas id="splash" data-mark="1" role="img" aria-label="OMNI ALARM launch animation: twelve dots draw the ring, the red route line crosses it, and the name fills in"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>THE APP</h2><span class="rule"></span></div>
+    <div class="rail">
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/67-rail-1.webp" alt="Alarm list"><figcaption>ALARMS</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/68-rail-2.webp" alt="Alarm ringing"><figcaption>RINGING</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/69-rail-3.webp" alt="Places"><figcaption>PLACES</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/70-rail-4.webp" alt="Message trigger"><figcaption>MESSAGE TRIGGER</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/71-rail-5.webp" alt="Reminders"><figcaption>REMINDERS</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/72-rail-6.webp" alt="Tasks"><figcaption>TASKS</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/73-rail-7.webp" alt="Stats"><figcaption>STATS</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="reels">
+    <div class="head"><span class="dot"></span><h2>REELS</h2><span class="rule"></span></div>
+    <div class="reel-rail" id="reel-rail"></div>
+  </section>
+
+  <section id="films">
+    <div class="head"><span class="dot"></span><h2>FILMS</h2><span class="rule"></span></div>
+    <div class="films-bar" role="group" aria-label="Film language">
+      <button class="tab" type="button" data-lang="all" aria-pressed="true">ALL 15</button>
+      <button class="tab" type="button" data-lang="en" aria-pressed="false">ENGLISH</button>
+      <button class="tab" type="button" data-lang="ar" aria-pressed="false">ARABIC</button>
+      <span class="films-count">FIFTEEN FILMS &middot; TWO LANGUAGES</span>
+    </div>
+    <div class="film-grid" id="film-grid"></div>
+    <noscript><p class="note">The films are in <a href="https://github.com/katamekun/omni-alarm/tree/main/images/films">images/films</a> in the repository.</p></noscript>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>INSTALL</h2><span class="rule"></span></div>
+    <div class="card">
+      <ol class="steps">
+        <li>Download the <code>.apk</code> with the button above.</li>
+        <li>Open the file on your phone and allow installs from this source when Android asks.</li>
+        <li>Install, open OMNI ALARM, and allow notifications so alarms can ring.</li>
+      </ol>
+      <p class="note">Not on Google Play yet, so it installs from the APK.</p>
+    </div>
+  </section>
+
+  <section class="studio">
+    <img loading="lazy" decoding="async" width="256" height="256" src="images/3-icon.png" alt="Katame">
+    <canvas id="creditmark" width="990" height="60" role="img" aria-label="Built by Katame"></canvas>
+    <p>OMNI ALARM is a Katame app.</p>
+  </section>
+</main>
+
+<footer>
+  <span>OMNI ALARM</span>
+  <span><a href="privacy.html">PRIVACY</a> &middot; <a href="https://github.com/katamekun/omni-alarm/releases">RELEASES</a> &middot; <a href="https://github.com/katamekun/omni-alarm">SOURCE</a></span>
+</footer>
+
+<script>
+(function(){
+  var cv = document.getElementById('splash');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var RED = '#E31B23', WHITE = '#ECECF0', CREDIT = '#9A9AA4';
+  var MARK_ONLY = cv.getAttribute('data-mark') === '1';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var G = {
+    'O':["11111","10001","10001","10001","11111"],
+    'M':["10001","11011","10101","10001","10001"],
+    'N':["10001","11001","10101","10011","10001"],
+    'I':["11111","00100","00100","00100","11111"],
+    'A':["01110","10001","11111","10001","10001"],
+    'L':["10000","10000","10000","10000","11111"],
+    'R':["11110","10001","11110","10100","10011"],
+    ' ':["00000","00000","00000","00000","00000"],
+    'B':["11110","10001","11110","10001","11110"],
+    'U':["10001","10001","10001","10001","01110"],
+    'T':["11111","00100","00100","00100","00100"],
+    'Y':["10001","10001","01110","00100","00100"],
+    'K':["10001","10010","11100","10010","10001"],
+    'E':["11111","10000","11110","10000","11111"]
+  };
+
+  var SEQ = 1200, HOLD = 300, FADE = 300, TOTAL = SEQ + HOLD + FADE;
+  var tLine = 0.22, tNode = 0.34, tName = 0.22, tRule = 0.22, tCredit = 0.22, fadeK = 0.09;
+
+  var W = 0, H = 0, dpr = 1, markScale = 0.52;
+  function fit(){
+    var box = cv.getBoundingClientRect();
+    markScale = parseFloat(getComputedStyle(cv).getPropertyValue('--mark')) || 0.52;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(box.width));
+    H = Math.max(1, Math.round(box.height));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seg(t, a, b){ return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function dot(x, y, r, color, alpha){
+    if (alpha <= 0) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.2, r), 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function glyphs(text, cx, y0, cell, color, alphaFn){
+    var cols = text.length * 5 + (text.length - 1);
+    var x0 = cx - (cols * cell) / 2;
+    for (var ci = 0; ci < text.length; ci++){
+      var g = G[text.charAt(ci)];
+      if (!g) continue;
+      var p = alphaFn(ci);
+      if (p <= 0) continue;
+      for (var r = 0; r < 5; r++){
+        for (var c = 0; c < 5; c++){
+          if (g[r].charAt(c) === '1') dot(x0 + (ci * 6 + c) * cell, y0 + r * cell, cell * 0.40, color, p);
+        }
+      }
+    }
+  }
+
+  function draw(t, fo){
+    var al = 1 - fo;
+    ctx.clearRect(0, 0, W, H);
+    var m = Math.min(W, H) * (MARK_ONLY ? markScale : 0.34);
+    var cx = W / 2, cy = H * (MARK_ONLY ? 0.50 : 0.40);
+    var rr = m * 0.30, dotR = m * 0.040;
+
+    for (var i = 0; i < 12; i++){
+      var p = seg(t, 0.020 * i, 0.020 * i + 0.040);
+      if (p <= 0) continue;
+      var ang = (i * 30 - 90) * Math.PI / 180;
+      dot(cx + rr * Math.cos(ang), cy + rr * Math.sin(ang), dotR * (0.6 + 0.4 * p), WHITE, p * al);
+    }
+
+    var lp = seg(t, tLine, tNode);
+    if (lp > 0){
+      var a2 = 18 * Math.PI / 180, dx = Math.cos(a2), dy = -Math.sin(a2), half = (m / 2) * lp;
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = RED; ctx.lineWidth = m * 0.042; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + dx * half, cy + dy * half);
+      ctx.moveTo(cx, cy); ctx.lineTo(cx - dx * half, cy - dy * half);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    var np = seg(t, tNode, tNode + 0.14);
+    if (np > 0){
+      var s = 0.5 + 0.5 * np;
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = RED; ctx.lineWidth = m * 0.022;
+      ctx.beginPath(); ctx.arc(cx, cy, m * 0.105 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      dot(cx, cy, m * 0.050 * s, RED, al);
+    }
 
     var name = "OMNI ALARM";
     if (!MARK_ONLY && t > tName){
