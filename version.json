@@ -1,7 +1,7 @@
 {
-  "versionCode": 55,
-  "versionName": "1.0.55",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.55/omni-alarm-1.0.55-vc55-signed.apk",
+  "versionCode": 56,
+  "versionName": "1.0.56",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.56/omni-alarm-1.0.56-vc56-signed.apk",
   "bytes": 8921342,
-  "notes": "Phase 2 of the design overhaul: the alarm list, ring screen, settings, search, tutorial, permission rows and map screens now use the same spacing, type scale and shapes as the rebuilt pages."
+  "notes": "The stats screen, the today widget and the dialogs now use the same spacing, type scale and shapes as the rest of the app. No feature changed."
 }
