@@ -1,7 +1,7 @@
 {
-  "versionCode": 50,
-  "versionName": "1.0.50",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.50/omni-alarm-1.0.50-vc50-signed.apk",
-  "bytes": 8880326,
-  "notes": "The Support page has the routes that work: InstaPay and the Etisalat Cash wallet inside Egypt, Ko-fi for one-time tips and PayPal from outside Egypt, ordered for where you are and translated into Arabic."
+  "versionCode": 53,
+  "versionName": "1.0.53",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.53/omni-alarm-1.0.53-vc53-signed.apk",
+  "bytes": 8913150,
+  "notes": "The update check works again, and the About row now says so in one plain line when it cannot reach the server. New Supporters and beta testers page in About, with photos. The ring screen takes its colours from your theme, and the trail on the place map runs the whole way to the pin."
 }
