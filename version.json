@@ -1,7 +1,7 @@
 {
-  "versionCode": 69,
-  "versionName": "1.0.69",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.69/omni-alarm-1.0.69-vc69-signed.apk",
-  "bytes": 8941822,
-  "notes": "Supporters and beta testers fetch the list fresh on open, and a saved list is labelled as saved. One radius range everywhere, 50 m to 50 km, so a 20 km radius stays 20 km."
+  "versionCode": 74,
+  "versionName": "1.0.74",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.74/1-omni-alarm-1.0.74-vc74-arm64-signed.apk",
+  "bytes": 20719651,
+  "notes": "The workout examples are a filled character now, all seven in the picker. Photo and Typing challenges, skip the next ring, world clock."
 }
