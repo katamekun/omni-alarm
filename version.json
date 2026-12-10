@@ -1,7 +1,7 @@
 {
   "versionCode": 74,
   "versionName": "1.0.74",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.74/1-omni-alarm-1.0.74-vc74-arm64-signed.apk",
-  "bytes": 20719651,
-  "notes": "The workout examples are a filled character now, all seven in the picker. Photo and Typing challenges, skip the next ring, world clock."
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.74/2-omni-alarm-1.0.74-vc74-signed.apk",
+  "bytes": 23972131,
+  "notes": "This build installs on both 64 bit and 32 bit phones. The workout examples are a filled character now, all seven in the picker. Photo and Typing challenges, skip the next ring, world clock."
 }
