@@ -256,6 +256,17 @@
   }
   ol.steps code{background:var(--hair-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:1px 6px;font-size:15px}
   .note{font-size:14px;color:var(--dim);margin:var(--sp-5) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--hair)}
+  /* v1.0.74: the written feature list and the changelog. */
+  ul.feat{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-4)}
+  ul.feat li{font-size:16px;line-height:1.5;padding-left:18px;position:relative;color:var(--fg)}
+  ul.feat li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  ul.feat li b{font-weight:600}
+  ul.changelog{margin:0;padding:0;list-style:none}
+  ul.changelog li{display:grid;grid-template-columns:88px 1fr;gap:var(--sp-3);padding:var(--sp-4) 0;border-top:1px solid var(--hair)}
+  ul.changelog li:first-child{border-top:0;padding-top:0}
+  ul.changelog b{font-variant-numeric:tabular-nums;color:var(--fg)}
+  ul.changelog span{color:var(--dim);font-size:15px;line-height:1.5}
+  @media(max-width:560px){ul.changelog li{grid-template-columns:1fr;gap:2px}}
 
   /* studio */
   .studio{text-align:center;padding:var(--sp-8) 0 var(--sp-6)}
@@ -446,8 +457,8 @@
         <a class="ghost" href="https://github.com/katamekun/omni-alarm/releases/latest">RELEASE NOTES</a>
       </div>
       <dl class="meta">
-        <div><dt>VERSION</dt><dd>LATEST</dd></div>
-        <div><dt>SIZE</dt><dd>8.4 MB</dd></div>
+        <div><dt>VERSION</dt><dd>1.0.74</dd></div>
+        <div><dt>SIZE</dt><dd>22.9 MB</dd></div>
         <div><dt>FORMAT</dt><dd>APK</dd></div>
       </dl>
     </div>
@@ -467,6 +478,38 @@
       <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/71-rail-5.webp" alt="Reminders"><figcaption>REMINDERS</figcaption></figure>
       <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/72-rail-6.webp" alt="Tasks"><figcaption>TASKS</figcaption></figure>
       <figure><img loading="lazy" decoding="async" width="279" height="620" src="images/73-rail-7.webp" alt="Stats"><figcaption>STATS</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="head"><span class="dot"></span><h2>WHAT IT DOES</h2><span class="rule"></span></div>
+    <div class="card">
+      <ul class="feat">
+        <li><b>Alarms at a time.</b> Any day pattern, every N minutes, one time only, each with its own sound and snooze limit.</li>
+        <li><b>Place alarms.</b> Ring when you arrive somewhere, or leave on time for a place you have to be at.</li>
+        <li><b>Message trigger.</b> Ring when a message arrives from the contact or keyword you choose.</li>
+        <li><b>Workout to stop the alarm.</b> Push-ups, squats, sit-ups, jumping jacks, lunges, burpees or a held plank, counted with the camera, with an animated example of every movement beside the list.</li>
+        <li><b>Photo mission.</b> Save one view, the sink or the front door, and the alarm only goes quiet once the camera sees it again.</li>
+        <li><b>Typing mission.</b> The ring shows a line and asks for it back exactly.</li>
+        <li><b>Steps, shake, voice and math</b> challenges, for when the camera or the sensor is not there.</li>
+        <li><b>Timer and stopwatch,</b> and a world clock for the cities you call.</li>
+        <li><b>Skip the next ring</b> without switching the alarm off, plus reminders, tasks, a wake-up briefing, nap mode, sleep sounds and stats.</li>
+        <li><b>Backup and restore.</b> Save the whole app to a file, send it to Drive or another app, and read it back on another phone.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="changelog">
+    <div class="head"><span class="dot"></span><h2>CHANGELOG</h2><span class="rule"></span></div>
+    <div class="card">
+      <ul class="changelog">
+        <li><b>1.0.74</b><span>Photo and typing missions, skip the next ring, a world clock, and one APK that installs on both 64 bit and 32 bit phones.</span></li>
+        <li><b>1.0.73</b><span>The workout examples redrawn as a filled character, with the sit-up, burpee and plank movements reworked so each one reads at a glance.</span></li>
+        <li><b>1.0.72</b><span>A countdown timer and a stopwatch that ring through the same ring service as an alarm.</span></li>
+        <li><b>1.0.71</b><span>The alarm challenge became a workout you choose: seven exercises, each with an example playing beside the list.</span></li>
+        <li><b>1.0.70</b><span>Push-ups to stop the alarm, counted with the camera and a pose model that never leaves the phone.</span></li>
+      </ul>
+      <p class="note">1.0.69 was the build before this run.</p>
     </div>
   </section>
 
