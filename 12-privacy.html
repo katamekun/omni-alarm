@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F8FE">
+<title>OMNI ALARM - Privacy Policy</title>
+<meta name="description" content="How OMNI ALARM handles your data: no account, alarms, places, tasks and settings stay on your phone, and exactly what Firebase Analytics records and does not.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="images/3-icon.png">
+<style>
+  @font-face{
+    font-family:"DotMatrix";
+    src:url("images/2-dotmatrix.ttf") format("truetype");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+
+  /* ============ design tokens (same set as the home page) ============ */
+  :root{
+    --ground:#FFFFFF;
+    --surface:#FFFFFF;
+    --card-high:#F4F5F7;
+    --fg:#0A0A0C;
+    --dim:color-mix(in srgb, #0A0A0C 66%, #FFFFFF);
+    --line:color-mix(in srgb, #0A0A0C 12%, #FFFFFF);
+    --accent:#1B1F24;
+    --accent-fill:#1B1F24;
+    --accent-text:#14171A;
+    --on-accent:#FFFFFF;
+    --hair:color-mix(in srgb, #0A0A0C 10%, transparent);
+    --hair-soft:color-mix(in srgb, #0A0A0C 6%, transparent);
+    --hair-strong:color-mix(in srgb, #0A0A0C 18%, transparent);
+    --glass:color-mix(in srgb, #FFFFFF 88%, transparent);
+    /* soft glass: one definition for the translucent surface, the blur and
+       the light edge. --glass-fill is a gradient so panels read as glass, not
+       as flat grey. --glass-solid is the no-blur fallback. */
+    --glass-fill:linear-gradient(180deg, color-mix(in srgb, #FFFFFF 92%, transparent), color-mix(in srgb, #FFFFFF 78%, transparent));
+    --glass-edge:color-mix(in srgb, #FFFFFF 90%, transparent);
+    --glass-solid:#FFFFFF;
+    /* the top bar needs a heavier veil: dark thumbnails scroll under it */
+    --glass-top:linear-gradient(180deg, color-mix(in srgb, #FFFFFF 92%, transparent), color-mix(in srgb, #FFFFFF 86%, transparent));
+    --glass-blur:18px;
+    --glass-sat:175%;
+
+    --fs-cap:12px;
+    --fs-sm:13px;
+    --fs-body:17px;
+    --fs-lede:clamp(17px, 0.55vw + 15px, 20px);
+    --fs-h2:15px;
+    --fs-h1:clamp(44px, 6.4vw, 76px);
+    --lh-tight:1.02;
+    --lh-body:1.65;
+
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
+    --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+
+    --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:18px; --r-pill:999px;
+
+    --el-1:0 1px 2px color-mix(in srgb, #0A0A0C 7%, transparent);
+    --el-2:0 10px 30px color-mix(in srgb, #0A0A0C 9%, transparent);
+
+    --dur-1:120ms; --dur-2:220ms; --ease:cubic-bezier(.2,.6,.2,1);
+
+    --maxw:1120px;
+    --gutter:clamp(16px, 4vw, 32px);
+    --header-h:64px;
+
+    --dot:"DotMatrix", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+    scroll-padding-top:calc(var(--header-h) + var(--sp-3));
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ground); color:var(--fg);
+    font-family:var(--dot); font-size:var(--fs-body); line-height:var(--lh-body);
+    -webkit-font-smoothing:none;
+    overflow-x:hidden;
+  }
+  /* the app's dot field, drawn in CSS so the page needs no script */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background-image:radial-gradient(color-mix(in srgb, #0A0A0C 9%, transparent) 1px, transparent 1px);
+    background-size:26px 26px; background-position:0 0;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60% 40% at 78% 6%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--ground) 62%, transparent) 0%, color-mix(in srgb, var(--ground) 78%, transparent) 45%, color-mix(in srgb, var(--ground) 90%, transparent) 100%);
+  }
+  a{color:var(--accent-text);text-decoration:none}
+  .body a,.note a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb, var(--accent-text) 55%, transparent)}
+  .body a:hover,.note a:hover{text-decoration-color:currentColor}
+  a:hover{text-decoration:underline}
+  :where(a,button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{
+    position:absolute; left:var(--gutter); top:-120px; z-index:100;
+    background:var(--surface); color:var(--fg);
+    border:1px solid var(--hair-strong); border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-4); font-size:var(--fs-sm); letter-spacing:.10em;
+    transition:top var(--dur-1) var(--ease);
+  }
+  .skip:focus{top:var(--sp-3)}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky; top:0; z-index:10; min-height:var(--header-h);
+    display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4);
+    padding:var(--sp-3) var(--gutter);
+    border-bottom:1px solid var(--hair-soft);
+  }
+  .mark{font-size:var(--fs-sm);letter-spacing:.24em;color:var(--fg)}
+  .mark:hover{text-decoration:none;color:var(--accent-text)}
+  .pill{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:40px; padding:0 var(--sp-4);
+    font-size:var(--fs-sm); letter-spacing:.14em; white-space:nowrap;
+    color:var(--on-accent); background:var(--accent-fill);
+    border-radius:var(--r-pill);
+    box-shadow:0 0 22px color-mix(in srgb, var(--accent) 30%, transparent);
+    transition:background var(--dur-1) var(--ease);
+  }
+  .pill:hover{text-decoration:none;background:color-mix(in srgb, var(--accent-fill) 84%, #0A0A0C)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+
+  /* ---------- page head ---------- */
+  .head-block{padding:var(--sp-8) 0 var(--sp-6);border-bottom:1px solid var(--hair)}
+  .eyebrow{font-size:var(--fs-cap);letter-spacing:.28em;color:var(--dim);margin:0}
+  h1{
+    font-size:var(--fs-h1); line-height:var(--lh-tight); letter-spacing:.01em;
+    margin:var(--sp-3) 0 var(--sp-4); font-weight:400;
+  }
+  .lede{font-size:var(--fs-lede);line-height:1.7;max-width:58ch;margin:0;color:var(--fg)}
+  .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);
+    margin:var(--sp-6) 0 0;padding:0}
+  .meta div{margin:0;min-width:0}
+  .meta dt{font-size:var(--fs-cap);letter-spacing:.20em;color:var(--dim)}
+  .meta dd{margin:var(--sp-1) 0 0;font-size:var(--fs-body)}
+
+  /* ---------- sections ---------- */
+  section{padding:var(--sp-7) 0;border-bottom:1px solid var(--hair-soft)}
+  section:last-of-type{border-bottom:0}
+  .head{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-5)}
+  .head h2{font-size:var(--fs-h2);letter-spacing:.24em;font-weight:400;margin:0;color:var(--fg);white-space:nowrap;min-width:0}
+  .head .dot{width:9px;height:9px;background:var(--accent);display:block;flex:0 0 auto;border-radius:2px}
+  .head .rule{flex:1;height:1px;background:var(--hair)}
+  .body{max-width:74ch}
+  .body p{margin:0 0 var(--sp-4)}
+  .body p:last-child{margin-bottom:0}
+  .body strong{font-weight:400;color:var(--fg)}
+
+  ul.list{margin:0 0 var(--sp-4);padding:0;list-style:none}
+  ul.list li{position:relative;padding-left:22px;margin:0 0 var(--sp-3)}
+  ul.list li:last-child{margin-bottom:0}
+  ul.list li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:7px;height:7px;background:var(--accent);display:block;border-radius:2px;
+  }
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin:var(--sp-5) 0 0}
+  .card{
+    background:var(--surface);border:0;border-radius:var(--r-xl);box-shadow:var(--el-2);
+    padding:var(--sp-5) var(--sp-5);box-shadow:var(--el-1);min-width:0;
+  }
+  .card h3{font-size:var(--fs-cap);letter-spacing:.20em;font-weight:400;margin:0 0 var(--sp-3);color:var(--fg)}
+  .card ul.list li{font-size:15px;line-height:1.55}
+  .card.no h3{color:var(--dim)}
+
+  .note{
+    margin:var(--sp-5) 0 0;padding:var(--sp-4) var(--sp-4);
+    border-left:2px solid var(--accent);
+    background:color-mix(in srgb, var(--accent) 6%, transparent);
+    font-size:15px;line-height:1.6;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  }
+
+  footer{
+    border-top:1px solid var(--hair);
+    padding:var(--sp-5) var(--gutter);max-width:var(--maxw);margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;gap:var(--sp-4);flex-wrap:wrap;
+    font-size:var(--fs-cap);letter-spacing:.14em;color:var(--dim);
+  }
+
+
+  /* ---------- soft glass ----------
+     applied to the top bar and every panel. Where backdrop-filter is missing
+     the surface falls back to a solid tint, so text never sits on a sharp,
+     busy backdrop. */
+  .top,.card{
+    background:var(--glass-fill);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+    box-shadow:var(--el-1), inset 0 1px 0 var(--glass-edge);
+  }
+  .top{background:var(--glass-top)}
+  @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+    .top,.card{
+      background:var(--glass-solid);
+      -webkit-backdrop-filter:none; backdrop-filter:none;
+    }
+  }
+
+  .note{
+    background:color-mix(in srgb, var(--accent) 7%, transparent);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+    backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
+  }
+  @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+    .note{background:color-mix(in srgb, var(--accent) 7%, var(--surface)); -webkit-backdrop-filter:none; backdrop-filter:none}
+  }
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .head-block{padding:var(--sp-7) 0 var(--sp-5)}
+    section{padding:var(--sp-6) 0}
+  }
+  @media (max-width:560px){
+    .top{padding:var(--sp-2) var(--gutter)}
+    .head h2{white-space:normal;letter-spacing:.14em}
+    .meta{grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+    .card{padding:var(--sp-4)}
+    footer{flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<script>
+/* The site wears the app's Light theme (Extreme White), whose accent is a near-black.
+   The cycle he asked for still runs: the accent eases between #1B1F24 and #3B4654, two
+   tones from the same dark family, five seconds on each. Reduced motion holds #1B1F24. */
+(function(){
+  var PAIR = ["#1B1F24", "#5C6B7A"];
+  var HOLD = 5000, EASE = 600;
+  var root = document.documentElement;
+  function hex(h){ h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  var A = hex(PAIR[0]), B = hex(PAIR[1]);
+  function css(c){ return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
+  var last = '';
+  function apply(c){ var s = css(c); if (s === last) return; last = s; root.style.setProperty('--accent', s); }
+  apply(A);
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;
+  var toB = true, start = performance.now();
+  function tick(now){
+    if (mq && mq.matches){ apply(A); requestAnimationFrame(tick); return; }
+    var el = now - start;
+    if (el < HOLD) apply(toB ? A : B);
+    else if (el < HOLD + EASE){
+      var f = (el - HOLD) / EASE; f = f * f * (3 - 2 * f);
+      var from = toB ? A : B, to = toB ? B : A;
+      apply([from[0]+(to[0]-from[0])*f, from[1]+(to[1]-from[1])*f, from[2]+(to[2]-from[2])*f]);
+    } else { toB = !toB; start = now; apply(toB ? A : B); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="./">OMNI ALARM</a>
+  <a class="pill" href="https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk">GET THE APK</a>
+</header>
+
+<main id="main">
+  <div class="head-block">
+    <p class="eyebrow">OMNI ALARM &middot; ANDROID</p>
+    <h1>PRIVACY</h1>
+    <p class="lede">What OMNI ALARM does with your data, in plain words. No account, no sign in, no ads. Your alarms, places, tasks and settings stay on your phone.</p>
+    <dl class="meta">
+      <div><dt>LAST UPDATED</dt><dd>9 December 2026</dd></div>
+      <div><dt>APPLIES TO</dt><dd>OMNI ALARM for Android</dd></div>
+      <div><dt>BUILT BY</dt><dd>Katame</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>NO ACCOUNT</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>There is no account and no sign in. The app never asks for your name, your email or a phone number, and it does not keep a profile of you anywhere.</p>
+      <p>Nothing in the app is sold, and nothing about you is shared with anyone for advertising.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>WHAT STAYS ON YOUR PHONE</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Your alarms, place alarms, reminders, tasks, your streak and your settings are stored on your phone, in the app's own storage. They are not uploaded to us and we cannot see them.</p>
+      <p>A backup file is written only when you ask for one, and it goes wherever you choose to save it. Until you share that file, it stays with you.</p>
+      <p>Deleting the app deletes its data from your phone.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>LOCATION</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Location is used on the phone, to ring your place alarms and to show where you are on the map. Your position is not sent to us.</p>
+      <p>Two things do leave the phone, and only when you use them:</p>
+      <ul class="list">
+        <li><strong>Place search.</strong> If you look for a place by name, the words you type are sent to OpenStreetMap's Nominatim and Photon search services to find it.</li>
+        <li><strong>The map.</strong> Map tiles are loaded from Esri ArcGIS, and your coordinates go along with those requests, as they do with any map.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>WEATHER</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>If you turn on weather aware alarms, the coordinates of that place alarm are sent to Open-Meteo to get the forecast for that spot. Nothing else is sent, and it happens only for alarms where you asked for it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>NOTIFICATIONS</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>If you turn on the message trigger, the app reads notifications from the apps you choose, so it can match a contact or a keyword you set and ring. That reading happens on the phone. The notification text is not stored and is not sent anywhere.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>CAMERA AND MICROPHONE</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Both are used only by alarm challenges, to scan a code or to listen for a sound when you switch an alarm off. Nothing is recorded, stored or uploaded.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>HOW THE APP MEASURES ITSELF</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>The app uses Google Firebase Analytics, a service run by Google, to see how the app is used so that the parts causing trouble can be fixed. The app sends no events of its own. Firebase records only its own standard automatic ones.</p>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>WHAT FIREBASE RECORDS</h3>
+        <ul class="list">
+          <li>When the app is opened, including the first launch after an install or a reinstall</li>
+          <li>When a session starts, and while the app stays in use</li>
+          <li>When the app or the Android system is updated</li>
+          <li>When the app is uninstalled, only where the store reports it</li>
+          <li>Which screen of the app is open, by its technical name</li>
+          <li>Along with those: an app instance identifier, the device model, the Android version, the app version, the language, and an approximate location worked out from the IP address</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>WHAT IT DOES NOT RECORD</h3>
+        <ul class="list">
+          <li>The contents of your alarms, reminders or tasks</li>
+          <li>The names of your contacts, or the keywords you set</li>
+          <li>The places and locations you save</li>
+          <li>Your name, your email, or any account</li>
+          <li>Your advertising ID, which is switched off in the app</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Google handles that data as the analytics provider. Nothing collected this way is sold, and nothing is shared with anyone else. There is no switch in the app that turns analytics off. If you want the analytics for your install removed, email <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a> and it will be deleted.</p>
+  </section>
+
+  <section>
+    <div class="head"><span class="dot"></span><h2>GETTING IN TOUCH</h2><span class="rule"></span></div>
+    <div class="body">
+      <p>Apart from the analytics above, and the map, place search and weather requests you trigger, the app does not collect your name, your email, your contacts or any identifier.</p>
+      <p>If anything here is unclear, or you want your data removed, write to <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>OMNI ALARM</span>
+  <span><a href="./">HOME</a> &middot; <a href="https://github.com/katamekun/omni-alarm/releases">RELEASES</a> &middot; <a href="https://github.com/katamekun/omni-alarm">SOURCE</a></span>
+</footer>
+
+</body>
+</html>
