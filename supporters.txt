@@ -13,6 +13,5 @@
 # Either part after the link may be left out. Lines starting with # are ignored.
 # Order in this file is the order on the page.
 
-https://www.facebook.com/hsam.albstany.2025
 https://www.facebook.com/profile.php?id=61597445819070
-https://www.facebook.com/ahmed.agrami.1 | hossam elbostsni
+https://www.facebook.com/ahmed.agrami.1 | Ahmed Khaled
