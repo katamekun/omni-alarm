@@ -1,7 +1,7 @@
 {
-  "versionCode": 74,
-  "versionName": "1.0.74",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.74/omni-alarm-latest.apk",
-  "bytes": 23972131,
-  "notes": "This build installs on both 64 bit and 32 bit phones. The workout examples are a filled character now, all seven in the picker. Photo and Typing challenges, skip the next ring, world clock."
+  "versionCode": 113,
+  "versionName": "1.0.113",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.113/omni-alarm-latest.apk",
+  "bytes": 24233725,
+  "notes": "The workout reminder's workout is its challenge now: the exercises he picked, in his order, with his reps and his step target, have to be done before it goes quiet, and Done no longer logs a session that was not done. Every permission was audited: nothing is asked at first open, and declining calendar access puts the switch back instead of leaving it on."
 }
