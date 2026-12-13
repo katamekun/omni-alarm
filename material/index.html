@@ -626,28 +626,47 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 .brandmark{position:relative;display:flex;width:fit-content;margin:0 0 22px}
 .brandmark-glow{position:absolute;inset:-34%;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--primary) 42%,transparent) 0%, color-mix(in srgb,var(--primary) 14%,transparent) 45%, transparent 68%);
-  filter:blur(9px);opacity:.55;animation:dialglow 4.8s ease-in-out infinite}
+  filter:blur(9px);opacity:.40;animation:dialglow 4.8s ease-in-out infinite}
 .brandmark-tile{position:relative;z-index:1;width:112px;height:112px;border-radius:30px;display:grid;place-items:center;
   background:var(--c-high);
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--on-surface) 9%,transparent),
              inset 0 0 0 1px color-mix(in srgb,var(--outline-v) 55%,transparent),
              0 14px 34px -16px color-mix(in srgb,var(--primary) 55%,transparent)}
 .brandmark-tile svg{width:96px;height:96px;overflow:visible;display:block}
-.dialdot{fill:var(--on-surface);opacity:.55;animation:dialdot 4.8s linear infinite;animation-delay:calc(var(--i) * .4s)}
+.dialdot{fill:var(--on-surface);opacity:.55;animation:dialdot 7.2s linear infinite;animation-delay:calc(var(--i) * .18s)}
 .dialroute{stroke:var(--primary);stroke-width:4;stroke-linecap:round;opacity:.95}
 .dialring{display:none}
 .dialnode{fill:var(--primary)}
 .dialhand{stroke:var(--on-surface);stroke-width:4.2;stroke-linecap:round;transform-origin:60px 60px;
-  animation:dialhand 4.8s steps(12,end) infinite}
+  animation:dialhand 7.2s cubic-bezier(.10,.62,.06,1) infinite}
+.dialnode{animation:nodepulse 1.8s ease-out infinite;animation-delay:2.3s;transform-origin:60px 60px}
+.energy{fill:none;stroke:var(--primary);stroke-width:4.6;opacity:0;
+  animation:energy 1.8s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(2.35s + var(--d) * .45s)}
 @keyframes dialdot{
-  0%{fill:var(--on-surface);opacity:.55}
-  3%{fill:var(--primary);opacity:1}
-  24%{fill:var(--primary);opacity:1}
-  40%{fill:var(--on-surface);opacity:.55}
+  0%{fill:var(--primary);opacity:1}
+  5%{fill:var(--on-surface);opacity:.55}
   100%{fill:var(--on-surface);opacity:.55}
 }
-@keyframes dialhand{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes dialglow{0%,100%{opacity:.34;transform:scale(.94)}45%{opacity:.62;transform:scale(1.06)}}
+@keyframes dialhand{
+  0%{transform:rotate(-1080deg)}
+  30%{transform:rotate(0deg)}
+  33%{transform:rotate(4.5deg)}
+  37%{transform:rotate(-1.5deg)}
+  41%{transform:rotate(0deg)}
+  100%{transform:rotate(0deg)}
+}
+@keyframes energy{
+  0%{r:13px;opacity:1}
+  55%{opacity:.55}
+  100%{r:53px;opacity:0}
+}
+@keyframes nodepulse{
+  0%{transform:scale(1)}
+  18%{transform:scale(1.16)}
+  45%{transform:scale(1)}
+  100%{transform:scale(1)}
+}
+@keyframes dialglow{0%,100%{opacity:.30;transform:scale(.95)}45%{opacity:.46;transform:scale(1.04)}}
 @media (max-width:600px){
   .brandmark{margin-bottom:16px}
   .brandmark-tile{width:74px;height:74px;border-radius:22px}
@@ -656,7 +675,9 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 @media (prefers-reduced-motion:reduce){
   .dialdot{animation:none;opacity:.85}
   .dialhand{animation:none;transform:rotate(0deg)}
-  .brandmark-glow{animation:none;opacity:.45}
+  .dialnode{animation:none}
+  .energy{animation:none;opacity:0}
+  .brandmark-glow{animation:none;opacity:.40}
 }
 </style>
 </head>
@@ -684,7 +705,7 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
     <div class="glow" id="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy rv">
-        <div class="brandmark"><span class="brandmark-glow" aria-hidden="true"></span><span class="brandmark-tile" role="img" aria-label="The OMNI ALARM dial: twelve dots light in sequence as the hand sweeps"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><line class="dialroute" x1="27.7" y1="70.5" x2="92.3" y2="49.5"/><circle class="dialdot" style="--i:0" cx="60.00" cy="26.00" r="5"/><circle class="dialdot" style="--i:1" cx="77.00" cy="30.56" r="5"/><circle class="dialdot" style="--i:2" cx="89.44" cy="43.00" r="5"/><circle class="dialdot" style="--i:3" cx="94.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:4" cx="89.44" cy="77.00" r="5"/><circle class="dialdot" style="--i:5" cx="77.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:6" cx="60.00" cy="94.00" r="5"/><circle class="dialdot" style="--i:7" cx="43.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:8" cx="30.56" cy="77.00" r="5"/><circle class="dialdot" style="--i:9" cx="26.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:10" cx="30.56" cy="43.00" r="5"/><circle class="dialdot" style="--i:11" cx="43.00" cy="30.56" r="5"/><circle class="dialring" cx="60" cy="60" r="14"/><circle class="dialnode" cx="60" cy="60" r="5.6"/><line class="dialhand" x1="60" y1="60" x2="60" y2="24"/></svg></span></div>
+        <div class="brandmark"><span class="brandmark-glow" aria-hidden="true"></span><span class="brandmark-tile" role="img" aria-label="The OMNI ALARM dial: twelve dots light in sequence as the hand sweeps"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><line class="dialroute" x1="27.7" y1="70.5" x2="92.3" y2="49.5"/><circle class="dialdot" style="--i:0" cx="60.00" cy="26.00" r="5"/><circle class="dialdot" style="--i:1" cx="77.00" cy="30.56" r="5"/><circle class="dialdot" style="--i:2" cx="89.44" cy="43.00" r="5"/><circle class="dialdot" style="--i:3" cx="94.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:4" cx="89.44" cy="77.00" r="5"/><circle class="dialdot" style="--i:5" cx="77.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:6" cx="60.00" cy="94.00" r="5"/><circle class="dialdot" style="--i:7" cx="43.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:8" cx="30.56" cy="77.00" r="5"/><circle class="dialdot" style="--i:9" cx="26.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:10" cx="30.56" cy="43.00" r="5"/><circle class="dialdot" style="--i:11" cx="43.00" cy="30.56" r="5"/><circle class="dialring" cx="60" cy="60" r="14"/><circle class="dialnode" cx="60" cy="60" r="5.6"/><circle class="energy" style="--d:0" cx="60" cy="60" r="13"/><circle class="energy" style="--d:1" cx="60" cy="60" r="13"/><circle class="energy" style="--d:2" cx="60" cy="60" r="13"/><line class="dialhand" x1="60" y1="60" x2="60" y2="24"/></svg></span></div>
         <p class="kicker"><span class="ms" aria-hidden="true">alarm</span>Android &middot; place alarms</p>
         <h1 class="display" id="hero-h">OMNI<br>ALARM</h1>
         <p class="lede">Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.</p>
