@@ -622,70 +622,17 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
 
-/* ---- animated dial mark ---- */
-.brandmark{position:relative;display:flex;width:fit-content;margin:0 0 18px}
-.brandmark-stage{position:relative;z-index:1;display:block;width:min(320px,70vw);aspect-ratio:16/9}
-.brandmark-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .45s ease}
-.brandmark-fallback{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .45s ease}
-.brandmark-fallback svg{width:96px;height:96px;overflow:visible;display:block}
-.brandmark-stage.has-video .brandmark-video{opacity:1}
-/* edge feather: the rings leave the frame instead of hitting a hard edge */
-.brandmark-video{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 0%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%);
-  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 0%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%)}
-.brandmark-video,.brandmark-fallback{z-index:1}
-/* light mode: a shadow that follows the mark's own alpha lifts the white dots off a pale page */
-.brandmark-video{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.22)) drop-shadow(0 0 8px rgba(0,0,0,.05))}
-:root[data-theme="dark"] .brandmark-video{filter:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brandmark-video{filter:none}}
-:root[data-theme="dark"] .brandmark-stage::before{opacity:.35}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brandmark-stage::before{opacity:.35}}
-.brandmark-stage.has-video .brandmark-fallback{opacity:0;visibility:hidden}
-.brandmark-stage.is-mp4{border-radius:22px;background:#0a0606;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 34px -18px color-mix(in srgb,var(--primary) 50%,transparent)}
-.dialdot{fill:var(--on-surface);opacity:.55;animation:dialdot 7.2s linear infinite;animation-delay:calc(var(--i) * .18s)}
-.dialroute{stroke:var(--primary);stroke-width:4;stroke-linecap:round;opacity:.95}
-.dialring{display:none}
-.dialnode{fill:var(--primary)}
-.dialhand{stroke:var(--on-surface);stroke-width:4.2;stroke-linecap:round;transform-origin:60px 60px;
-  animation:dialhand 7.2s cubic-bezier(.10,.62,.06,1) infinite}
-.dialnode{animation:nodepulse 1.8s ease-out infinite;animation-delay:2.3s;transform-origin:60px 60px}
-.energy{fill:none;stroke:var(--primary);stroke-width:4.6;opacity:0;
-  animation:energy 1.8s cubic-bezier(.2,.6,.3,1) infinite;animation-delay:calc(2.35s + var(--d) * .45s)}
-@keyframes dialdot{
-  0%{fill:var(--primary);opacity:1}
-  5%{fill:var(--on-surface);opacity:.55}
-  100%{fill:var(--on-surface);opacity:.55}
-}
-@keyframes dialhand{
-  0%{transform:rotate(-1080deg)}
-  30%{transform:rotate(0deg)}
-  33%{transform:rotate(4.5deg)}
-  37%{transform:rotate(-1.5deg)}
-  41%{transform:rotate(0deg)}
-  100%{transform:rotate(0deg)}
-}
-@keyframes energy{
-  0%{r:13px;opacity:1}
-  55%{opacity:.55}
-  100%{r:53px;opacity:0}
-}
-@keyframes nodepulse{
-  0%{transform:scale(1)}
-  18%{transform:scale(1.16)}
-  45%{transform:scale(1)}
-  100%{transform:scale(1)}
-}
-@keyframes dialglow{0%,100%{opacity:.30;transform:scale(.95)}45%{opacity:.46;transform:scale(1.04)}}
+/* ---- the launch mark: the live page's canvas, same size and ratio ---- */
+.brandmark{position:relative;display:block;width:min(460px,100%);margin:0 0 18px}
+.brandmark-stage{display:block;width:100%}
+#splash{display:block;width:100%;max-width:460px;aspect-ratio:1 / 0.82;height:auto}
+/* the ink: near-black on the light surface, the light on-surface tone on the dark one */
+:root{--mark-ink:#0A0A0C}
+:root[data-theme="dark"]{--mark-ink:#ebe0df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mark-ink:#ebe0df}}
 @media (max-width:600px){
   .brandmark{margin-bottom:16px}
-  .brandmark-stage{width:min(208px,58vw);aspect-ratio:1/1}
-  .brandmark-fallback svg{width:74px;height:74px}
 }
-@media (prefers-reduced-motion:reduce){
-  .dialdot{animation:none;opacity:.85}
-  .dialhand{animation:none;transform:rotate(0deg)}
-  .dialnode{animation:none}
-  .energy{animation:none;opacity:0}
-  }
 </style>
 </head>
 <body>
@@ -712,7 +659,7 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
     <div class="glow" id="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy rv">
-        <div class="brandmark"><span class="brandmark-stage" role="img" aria-label="The OMNI ALARM mark: the dial spins down and settles with solid red energy rings"><video class="brandmark-video" id="brandmark-video" muted loop playsinline autoplay preload="none" poster="/omni-alarm/images/mark/omni-mark-wide-poster.png" aria-hidden="true"></video><span class="brandmark-fallback" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><line class="dialroute" x1="27.7" y1="70.5" x2="92.3" y2="49.5"/><circle class="dialdot" style="--i:0" cx="60.00" cy="26.00" r="5"/><circle class="dialdot" style="--i:1" cx="77.00" cy="30.56" r="5"/><circle class="dialdot" style="--i:2" cx="89.44" cy="43.00" r="5"/><circle class="dialdot" style="--i:3" cx="94.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:4" cx="89.44" cy="77.00" r="5"/><circle class="dialdot" style="--i:5" cx="77.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:6" cx="60.00" cy="94.00" r="5"/><circle class="dialdot" style="--i:7" cx="43.00" cy="89.44" r="5"/><circle class="dialdot" style="--i:8" cx="30.56" cy="77.00" r="5"/><circle class="dialdot" style="--i:9" cx="26.00" cy="60.00" r="5"/><circle class="dialdot" style="--i:10" cx="30.56" cy="43.00" r="5"/><circle class="dialdot" style="--i:11" cx="43.00" cy="30.56" r="5"/><circle class="dialring" cx="60" cy="60" r="14"/><circle class="dialnode" cx="60" cy="60" r="5.6"/><circle class="energy" style="--d:0" cx="60" cy="60" r="13"/><circle class="energy" style="--d:1" cx="60" cy="60" r="13"/><circle class="energy" style="--d:2" cx="60" cy="60" r="13"/><line class="dialhand" x1="60" y1="60" x2="60" y2="24"/></svg></span></span></div>
+        <div class="brandmark"><span class="brandmark-stage"><canvas id="splash" data-mark="1" role="img" aria-label="OMNI ALARM launch animation: twelve dots draw the ring, a needle crosses it, and the ring closes on the centre dot"></canvas></span></div>
         <p class="kicker"><span class="ms" aria-hidden="true">alarm</span>Android &middot; place alarms</p>
         <h1 class="display" id="hero-h">OMNI<br>ALARM</h1>
         <p class="lede">Android alarms that ring when you arrive somewhere, when a message arrives, or at a set time.</p>
@@ -1007,57 +954,6 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
   }, { passive: true });
   onScrollFrame();
 
-  /* ---------- hero: the real logo film when it is available ---------- */
-  (function brandVideo() {
-    var stage = document.querySelector('.brandmark-stage');
-    var vid = document.getElementById('brandmark-video');
-    if (!stage || !vid) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    var wide = window.matchMedia('(min-width: 601px)');
-    var base = '/omni-alarm/images/mark/omni-mark-';
-    var picked = null;
-    function pair() {
-      var k = wide.matches ? 'wide' : 'square';
-      return {
-        webm: base + k + '.webm',
-        mp4: base + k + '.mp4',
-        poster: base + k + '-poster.png'
-      };
-    }
-    function load() {
-      var p = pair();
-      if (picked === p.webm) return;
-      picked = p.webm;
-      vid.poster = p.poster;
-      stage.classList.remove('has-video', 'is-mp4');
-      vid.pause();
-      vid.removeAttribute('src');
-      var canWebm = document.createElement('video').canPlayType('video/webm; codecs="vp9"') !== '';
-      var order = canWebm ? [p.webm, p.mp4] : [p.mp4];
-      (function probe(i) {
-        if (i >= order.length) { picked = null; return; }
-        fetch(order[i], { method: 'HEAD' }).then(function (r) {
-          if (!r.ok) return probe(i + 1);
-          if (picked !== p.webm) return;
-          vid.src = order[i];
-          vid.preload = 'auto';
-          var play = vid.play();
-          if (play && play.catch) play.catch(function () {});
-        }).catch(function () { probe(i + 1); });
-      })(0);
-    }
-    vid.addEventListener('playing', function () {
-      if (/\.mp4($|\?)/.test(vid.currentSrc)) stage.classList.add('is-mp4');
-      stage.classList.add('has-video');
-    });
-    vid.addEventListener('error', function () {
-      stage.classList.remove('has-video');
-    });
-    load();
-    if (wide.addEventListener) wide.addEventListener('change', load);
-    else if (wide.addListener) wide.addListener(load);
-  })();
 
   /* ---------- hero: the phone steps through the real screens ---------- */
   (function heroScreens() {
@@ -1422,6 +1318,186 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
     onScroll();
   } else {
     items.forEach(function (e) { e.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var cv = document.getElementById('splash');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  function accentNow(){ return (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#E31B23').trim(); }
+  /* one change from the live page: the ink was hardcoded near-black (#0A0A0C) and
+     vanished on a dark surface. It now follows the theme; --mark-ink is near-black
+     on the light surface and the light on-surface tone on the dark one. */
+  function inkNow(){ return (getComputedStyle(document.documentElement).getPropertyValue('--mark-ink') || '#0A0A0C').trim(); }
+  var RED = accentNow(), WHITE = inkNow(), CREDIT = '#5F5F60';
+  var MARK_ONLY = cv.getAttribute('data-mark') === '1';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var G = {
+    'O':["11111","10001","10001","10001","11111"],
+    'M':["10001","11011","10101","10001","10001"],
+    'N':["10001","11001","10101","10011","10001"],
+    'I':["11111","00100","00100","00100","11111"],
+    'A':["01110","10001","11111","10001","10001"],
+    'L':["10000","10000","10000","10000","11111"],
+    'R':["11110","10001","11110","10100","10011"],
+    ' ':["00000","00000","00000","00000","00000"],
+    'B':["11110","10001","11110","10001","11110"],
+    'U':["10001","10001","10001","10001","01110"],
+    'T':["11111","00100","00100","00100","00100"],
+    'Y':["10001","10001","01110","00100","00100"],
+    'K':["10001","10010","11100","10010","10001"],
+    'E':["11111","10000","11110","10000","11111"]
+  };
+
+  var SEQ = 1200, HOLD = 300, FADE = 300, TOTAL = SEQ + HOLD + FADE;
+  var tLine = 0.22, tNode = 0.34, tName = 0.22, tRule = 0.22, tCredit = 0.22, fadeK = 0.09;
+
+  var W = 0, H = 0, dpr = 1, markScale = 0.52;
+  function fit(){
+    var box = cv.getBoundingClientRect();
+    markScale = parseFloat(getComputedStyle(cv).getPropertyValue('--mark')) || 0.52;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(box.width));
+    H = Math.max(1, Math.round(box.height));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seg(t, a, b){ return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function dot(x, y, r, color, alpha){
+    if (alpha <= 0) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.2, r), 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function glyphs(text, cx, y0, cell, color, alphaFn){
+    var cols = text.length * 5 + (text.length - 1);
+    var x0 = cx - (cols * cell) / 2;
+    for (var ci = 0; ci < text.length; ci++){
+      var g = G[text.charAt(ci)];
+      if (!g) continue;
+      var p = alphaFn(ci);
+      if (p <= 0) continue;
+      for (var r = 0; r < 5; r++){
+        for (var c = 0; c < 5; c++){
+          if (g[r].charAt(c) === '1') dot(x0 + (ci * 6 + c) * cell, y0 + r * cell, cell * 0.40, color, p);
+        }
+      }
+    }
+  }
+
+  function draw(t, fo){
+    RED = accentNow(); WHITE = inkNow();
+    var al = 1 - fo;
+    ctx.clearRect(0, 0, W, H);
+    var m = Math.min(W, H) * (MARK_ONLY ? markScale : 0.34);
+    var cx = W / 2, cy = H * (MARK_ONLY ? 0.50 : 0.40);
+    var rr = m * 0.30, dotR = m * 0.040;
+
+    for (var i = 0; i < 12; i++){
+      var p = seg(t, 0.020 * i, 0.020 * i + 0.040);
+      if (p <= 0) continue;
+      var ang = (i * 30 - 90) * Math.PI / 180;
+      dot(cx + rr * Math.cos(ang), cy + rr * Math.sin(ang), dotR * (0.6 + 0.4 * p), WHITE, p * al);
+    }
+
+    var lp = seg(t, tLine, tNode);
+    if (lp > 0){
+      var a2 = 18 * Math.PI / 180, dx = Math.cos(a2), dy = -Math.sin(a2), half = (m / 2) * lp;
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = RED; ctx.lineWidth = m * 0.042; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(cx + dx * half, cy + dy * half);
+      ctx.moveTo(cx, cy); ctx.lineTo(cx - dx * half, cy - dy * half);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    var np = seg(t, tNode, tNode + 0.14);
+    if (np > 0){
+      var s = 0.5 + 0.5 * np;
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = RED; ctx.lineWidth = m * 0.022;
+      ctx.beginPath(); ctx.arc(cx, cy, m * 0.105 * s, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      dot(cx, cy, m * 0.050 * s, RED, al);
+    }
+
+    var name = "OMNI ALARM";
+    if (!MARK_ONLY && t > tName){
+      var cols = name.length * 5 + (name.length - 1);
+      var cell = (W * 0.84) / cols;
+      var y0 = H * 0.62;
+      var appear = 0.030;
+      glyphs(name, cx, y0, cell, WHITE, function(ci){
+        var dN = Math.abs(ci - (name.length - 1) / 2);
+        return seg(t, tName + dN * appear, tName + dN * appear + appear) * al;
+      });
+
+      var rp = seg(t, tRule, tRule + 0.10);
+      if (rp > 0){
+        var ry = y0 + cell * 6.0, halfW = W * 0.32 * rp;
+        ctx.globalAlpha = al;
+        ctx.strokeStyle = RED; ctx.lineWidth = cell * 0.55;
+        ctx.beginPath(); ctx.moveTo(W / 2 - halfW, ry); ctx.lineTo(W / 2 + halfW, ry); ctx.stroke();
+        ctx.globalAlpha = 1;
+        dot(W / 2, ry, cell * 1.05, RED, al);
+      }
+
+      if (t > tCredit){
+        var c2 = cell * 0.50, credit = "BUILT BY KATAME";
+        var ap2 = Math.max(0.005, (1 - fadeK - tCredit) / credit.length);
+        glyphs(credit, cx, y0 + cell * 9.0, c2, CREDIT, function(ci){
+          var dC = Math.abs(ci - (credit.length - 1) / 2);
+          return seg(t, tCredit + dC * ap2, tCredit + dC * ap2 + ap2) * al;
+        });
+      }
+    }
+  }
+
+  var start = 0;
+  function frame(now){
+    if (!start) start = now;
+    var ms = (now - start) % TOTAL;
+    draw(Math.min(1, ms / SEQ), Math.max(0, Math.min(1, (ms - SEQ - HOLD) / FADE)));
+    requestAnimationFrame(frame);
+  }
+
+  function render(){
+    fit();
+    if (reduce){ draw(1, 0); return; }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', function(){ fit(); if (reduce) draw(1, 0); });
+  render();
+
+  // the studio mark, the same 5x5 dots, held still
+  var cc = document.getElementById('creditmark');
+  if (cc && cc.getContext){
+    var g2 = cc.getContext('2d');
+    var text = "BUILT BY KATAME";
+    var cols2 = text.length * 5 + (text.length - 1);
+    var cell2 = cc.width / cols2;
+    var yy = (cc.height - cell2 * 4) / 2 - cell2 * 0.5;
+    for (var ci2 = 0; ci2 < text.length; ci2++){
+      var gl = G[text.charAt(ci2)];
+      if (!gl) continue;
+      for (var r2 = 0; r2 < 5; r2++){
+        for (var c3 = 0; c3 < 5; c3++){
+          if (gl[r2].charAt(c3) === '1'){
+            g2.fillStyle = CREDIT;
+            g2.beginPath();
+            g2.arc((ci2 * 6 + c3) * cell2 + cell2 / 2, yy + r2 * cell2 + cell2 / 2, cell2 * 0.40, 0, Math.PI * 2);
+            g2.fill();
+          }
+        }
+      }
+    }
   }
 })();
 </script>
