@@ -629,6 +629,16 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 .brandmark-fallback{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .45s ease}
 .brandmark-fallback svg{width:96px;height:96px;overflow:visible;display:block}
 .brandmark-stage.has-video .brandmark-video{opacity:1}
+/* edge feather: the rings leave the frame instead of hitting a hard edge */
+.brandmark-video{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 0%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 0%,#000 74%,rgba(0,0,0,.55) 88%,transparent 100%)}
+.brandmark-video,.brandmark-fallback{z-index:1}
+/* light mode: a shadow that follows the mark's own alpha lifts the white dots off a pale page */
+.brandmark-video{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.22)) drop-shadow(0 0 8px rgba(0,0,0,.05))}
+:root[data-theme="dark"] .brandmark-video{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brandmark-video{filter:none}}
+:root[data-theme="dark"] .brandmark-stage::before{opacity:.35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brandmark-stage::before{opacity:.35}}
 .brandmark-stage.has-video .brandmark-fallback{opacity:0;visibility:hidden}
 .brandmark-stage.is-mp4{border-radius:22px;background:#0a0606;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 34px -18px color-mix(in srgb,var(--primary) 50%,transparent)}
 .dialdot{fill:var(--on-surface);opacity:.55;animation:dialdot 7.2s linear infinite;animation-delay:calc(var(--i) * .18s)}
