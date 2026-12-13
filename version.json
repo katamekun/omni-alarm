@@ -1,7 +1,7 @@
 {
-  "versionCode": 236,
-  "versionName": "1.0.236",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
+  "versionCode": 235,
+  "versionName": "1.0.235",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.235/omni-alarm-latest.apk",
   "bytes": 22898901,
-  "notes": "The walk check reads properly. Its two chips, the steps and the window, now fit their own labels instead of being cut to 5 MIN TO WALK..., so both are readable at any phone width."
+  "notes": "Version 1.0.235. Expanded challenge options, fixed the Places screen radius control, and improved alarm setup and notification handling."
 }
