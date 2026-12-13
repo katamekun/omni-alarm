@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/katamekun/omni-alarm/releases/latest">
-    <img src="images/15-download-button.png" alt="Download OMNI ALARM v1.0.39, 8.4 MB" width="420">
+    <img src="images/15-download-button.png" alt="Download OMNI ALARM v1.0.235, 21.8 MB" width="420">
   </a>
 </p>
 
