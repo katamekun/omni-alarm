@@ -577,6 +577,10 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 .film .lang button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .film .fail{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;
   padding:16px;font-size:13px;color:var(--on-surface-var);background:var(--c)}
+/* shorts (page clips) */
+.film .tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:500;letter-spacing:.06em;
+  color:var(--on-surface-var);border:1px solid var(--outline-v);border-radius:999px;padding:4px 11px}
+.film .name[dir="rtl"]{text-align:right}
 .sax-in{animation:saxIn .42s var(--ease-emph) both}
 .sax-out{animation:saxOut .16s var(--ease) both}
 @keyframes saxIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
@@ -833,6 +837,20 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
       </div>
       <div class="film-grid rv" id="film-grid" style="margin-top:28px"></div>
       <noscript><p class="note">The films are in <a href="https://github.com/katamekun/omni-alarm/tree/main/images/films">images/films</a> in the repository.</p></noscript>
+    </div>
+  </section>
+
+  <section class="sec sec--lg" id="shorts" aria-labelledby="shorts-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="kicker"><span class="ms" aria-hidden="true">smart_display</span>Shorts</p>
+          <h2 class="display-2" id="shorts-h">Twelve shorts,<br>from the page</h2>
+        </div>
+        <p>Ten to twenty-three seconds each. The clips that are on the OMNI ALARM Facebook page, playing here instead of there.</p>
+      </div>
+      <div class="film-grid rv" id="short-grid" style="margin-top:28px"></div>
+      <noscript><p class="note">The shorts are in <a href="https://github.com/katamekun/omni-alarm/tree/main/images/films">images/films</a> in the repository.</p></noscript>
     </div>
   </section>
 
@@ -1163,7 +1181,7 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function pauseAll(except) {
-    [].forEach.call(document.querySelectorAll('#film-grid video, #reel-rail video'), function (v) { if (v !== except) v.pause(); });
+    [].forEach.call(document.querySelectorAll('#film-grid video, #reel-rail video, #short-grid video'), function (v) { if (v !== except) v.pause(); });
   }
   var current = null;
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (list) {
@@ -1259,6 +1277,73 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
   }
 
   var cards = FILMS.map(function (f, i) { var c = filmCard(f, i); grid.appendChild(c.wrap); return c; });
+
+  var SHORTS = [
+    { t: 'مش منبه بس. تذكيرات، مهام، وقت النوم، وساعات هدوء.', lang: 'ar', len: '0:15', f: D + '24-96-fb-12.mp4', p: D + '25-97-fb-12.jpg' },
+    { t: 'قبل: عينك على الخريطة كل شوية. بعد: عينك مقفولة، والمنبه شايف مكانك.', lang: 'ar', len: '0:11', f: D + '22-94-fb-11.mp4', p: D + '23-95-fb-11.jpg' },
+    { t: 'الساعة مش دايماً الحل. حدد المكان بدل الوقت، وسيب المنبه يرن لما توصل.', lang: 'ar', len: '0:11', f: D + '20-92-fb-10.mp4', p: D + '21-93-fb-10.jpg' },
+    { t: 'الطريق بيتغير كل يوم، والزحمة بتختلف. محطتك هي اللي ثابتة.', lang: 'ar', len: '0:11', f: D + '18-90-fb-09.mp4', p: D + '19-91-fb-09.jpg' },
+    { t: 'منبهات عادية، بس مش غبية. تكرار، وحد أقصى للغفوات، وألغاز قبل ما المنبه يسكت.', lang: 'ar', len: '0:12', f: D + '16-88-fb-08.mp4', p: D + '17-89-fb-08.jpg' },
+    { t: '٢٠ دقيقة نوم في نص اليوم بتفرق. قيلولة بمنبه لوحدها، من غير ما تظبط حاجة.', lang: 'ar', len: '0:10', f: D + '14-86-fb-07.mp4', p: D + '15-87-fb-07.jpg' },
+    { t: 'المنبه مش هيقفل بضغطة وانت نص نايم. تكرار، وحد للغفوات، وألغاز قبل ما يسكت.', lang: 'ar', len: '0:11', f: D + '12-84-fb-06.mp4', p: D + '13-85-fb-06.jpg' },
+    { t: 'أي منبه بيسألك الساعة كام. ده بيسألك فين.', lang: 'ar', len: '0:11', f: D + '10-82-fb-05.mp4', p: D + '11-83-fb-05.jpg' },
+    { t: 'المنبه مش على الوقت. بقى على المكان.', lang: 'ar', len: '0:12', f: D + '8-80-fb-04.mp4', p: D + '9-81-fb-04.jpg' },
+    { t: 'قبل: عينك على الخريطة طول الطريق. بعد: تنام، والمنبه يصحيك عند محطتك.', lang: 'ar', len: '0:11', f: D + '6-78-fb-03.mp4', p: D + '7-79-fb-03.jpg' },
+    { t: 'مشوار طويل؟ نام وانت مطمن. حدد محطتك على الخريطة، والمنبه يرن وانت بتقرب منها.', lang: 'ar', len: '0:11', f: D + '4-76-fb-02.mp4', p: D + '5-77-fb-02.jpg' },
+    { t: 'Six alarms, five snoozes, still late.', lang: 'en', len: '0:23', f: D + '2-74-fb-01.mp4', p: D + '3-75-fb-01.jpg' }
+  ];
+
+  var shortGrid = document.getElementById('short-grid');
+  function shortCard(s) {
+    var wrap = el('article', 'film');
+    var stage = el('div', 'stage');
+    var meta = el('div', 'meta');
+    var name = el('span', 'name'); name.textContent = s.t;
+    if (s.lang === 'ar') { name.setAttribute('dir', 'rtl'); name.setAttribute('lang', 'ar'); }
+    var len = el('span', 'len'); len.textContent = s.len;
+    meta.appendChild(name); meta.appendChild(len);
+    var lang = el('div', 'lang');
+    var tag = el('span', 'tag'); tag.textContent = s.lang.toUpperCase();
+    lang.appendChild(tag);
+    wrap.appendChild(stage); wrap.appendChild(meta); wrap.appendChild(lang);
+
+    var st = { video: null }, api;
+    function mount() {
+      if (st.video) { st.video.pause(); st.video.removeAttribute('src'); st.video.load(); st.video = null; }
+      if (current === api) current = null;
+      stage.textContent = '';
+      var btn = el('button');
+      btn.type = 'button';
+      btn.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;display:block';
+      btn.setAttribute('aria-label', 'Play: ' + s.t);
+      var img = el('img');
+      img.decoding = 'async'; img.alt = '';
+      img.setAttribute('width', '480'); img.setAttribute('height', '854');
+      if (io) { img.setAttribute('data-src', s.p); io.observe(img); } else { img.src = s.p; }
+      btn.appendChild(img);
+      btn.insertAdjacentHTML('beforeend', PLAY);
+      btn.addEventListener('click', function () { play(); });
+      stage.appendChild(btn);
+    }
+    function play() {
+      if (current && current !== api) current.reset();
+      current = api;
+      var vid = document.createElement('video');
+      vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
+      vid.setAttribute('playsinline', '');
+      vid.poster = s.p;
+      vid.addEventListener('ended', function () { mount(); });
+      vid.src = s.f;
+      stage.textContent = '';
+      stage.appendChild(vid);
+      st.video = vid;
+      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    api = { reset: mount };
+    mount();
+    return wrap;
+  }
+  SHORTS.forEach(function (s) { shortGrid.appendChild(shortCard(s)); });
 
   var reelRail = document.getElementById('reel-rail');
   REELS.forEach(function (r) {
