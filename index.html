@@ -493,13 +493,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;
 .note{color:var(--on-surface-var);font-size:14px;margin-top:20px}
 
 /* supporters */
-.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(258px,1fr);gap:16px;
+.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(258px,1fr);gap:14px;
   overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px;scrollbar-width:thin}
 .carousel::-webkit-scrollbar{height:6px}
 .carousel::-webkit-scrollbar-thumb{background:var(--outline-v);border-radius:99px}
 .sup-card{
-  scroll-snap-align:start;display:flex;align-items:center;gap:14px;
-  padding:20px 22px;border-radius:var(--r-m);background:var(--c-low);
+  scroll-snap-align:start;display:flex;align-items:center;gap:12px;
+  padding:20px 18px;border-radius:var(--r-m);background:var(--c-low);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--outline-v) 55%,transparent);
   transition:transform .3s var(--ease-emph),background .3s
 }
@@ -507,7 +507,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;
 .sup-card img{width:44px;height:44px;border-radius:13px}
 .sup-card .sup-name{font-family:"Google Sans",Roboto,sans-serif;font-size:15.5px;font-weight:500}
 .sup-card .sup-sub{font-size:13px;color:var(--on-surface-var)}
-.sup-card .btn{margin-left:auto}
+.sup-card .btn{margin-left:auto;padding-inline:10px;min-height:36px;font-size:13.5px}
 .support-band{
   position:relative;overflow:hidden;
   margin-top:22px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between;
@@ -877,6 +877,10 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
         <div class="sup-card" role="listitem">
           <img src="/omni-alarm/images/supporters-1.png" width="44" height="44" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <div><div class="sup-name" dir="rtl" lang="ar">حسام البستاني</div><div class="sup-sub">Supporter</div></div>
+        </div>
+        <div class="sup-card" role="listitem">
+          <img src="/omni-alarm/images/supporters-2.png" width="44" height="44" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div><div class="sup-name">Sofyan Elsayed</div><div class="sup-sub">Beta tester</div></div>
         </div>
       </div>
       <div class="support-band rv">
