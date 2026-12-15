@@ -11,35 +11,41 @@
   "Captions are the user's own words, verbatim. Never rewrite, translate or add hashtags.",
   "One post per slot, never a burst.",
   "Never post omni-domain-v2.mp4 or any JJK/domain film.",
-  "source=site_films and site_reels entries use the site's own Arabic title as the caption because the site has no per-film copy."
+  "source=site_films and site_reels entries use the site's own Arabic title as the caption because the site has no per-film copy.",
+  "Instagram now requires phone verification on @omnialarmapp: check the account is usable before the first slot of the day."
  ],
  "slots": [
   {
    "slot": "2026-12-15T11:00:00+02:00",
-   "status": "posting",
+   "status": "posted",
    "source": "facebook_page",
    "title": "Six alarms, five snoozes, still late. (EN)",
    "caption": "Six alarms, five snoozes, still late.\n\nOMNI ALARM is an Android alarm app. You can set an alarm to repeat every minute, so it keeps ringing until you get up and stop it. Name it, pick the days, choose how often it repeats.\n\nSnoozes run out. The alarm keeps going.\n\nWhat actually gets you out of bed? Tell me in the comments.\n\n#OMNIAlarm #AlarmApp #AndroidAlarm #BuiltByKatame #GetUp",
    "video": "images/films/2-74-fb-01.mp4",
-   "duration_s": 23
+   "duration_s": 23,
+   "posted_at": "2026-12-15T10:59:00+02:00",
+   "post_url": "https://www.instagram.com/omnialarmapp/reel/Dg9p4Fthv3l/",
+   "note": "Posted from the transcoded AAC copy of the video; Facebook's original HE-AAC audio is rejected by Instagram's web uploader."
   },
   {
    "slot": "2026-12-15T17:00:00+02:00",
-   "status": "posting",
+   "status": "blocked_pending_verification",
    "source": "facebook_page",
    "title": "مشوار طويل؟ نام وانت مطمن",
    "caption": "مشوار طويل؟ نام وانت مطمن.\nحدد محطتك على الخريطة، والمنبه يرن وانت بتقرب منها.\nللتواصل: ahmedkatame@gmail.com\n\n#OMNI_ALARM #منبه #تطبيقات_اندرويد #مصر #Android",
    "video": "images/films/4-76-fb-02.mp4",
-   "duration_s": 11
+   "duration_s": 11,
+   "note": "Instagram put @omnialarmapp behind a 'confirm you're human' check that requires a mobile number with an SMS or WhatsApp code. Nothing posted. The account owner must clear it before any further posting."
   },
   {
    "slot": "2026-12-15T21:00:00+02:00",
-   "status": "posting",
+   "status": "blocked_pending_verification",
    "source": "facebook_page",
    "title": "مش منبه بس",
    "caption": "مش منبه بس.\nتذكيرات، مهام، وقت النوم، وساعات هدوء.\nوقيلولة ٢٠ دقيقة بمنبه لوحدها.\nللتواصل: ahmedkatame@gmail.com\n\n#OMNI_ALARM #منبه #تطبيقات_اندرويد #مصر #Android",
    "video": "images/films/24-96-fb-12.mp4",
-   "duration_s": 15
+   "duration_s": 15,
+   "note": "Instagram put @omnialarmapp behind a 'confirm you're human' check that requires a mobile number with an SMS or WhatsApp code. Nothing posted. The account owner must clear it before any further posting."
   },
   {
    "slot": "2026-12-16T11:00:00+02:00",
