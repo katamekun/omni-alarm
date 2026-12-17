@@ -1,7 +1,7 @@
 {
-  "versionCode": 236,
-  "versionName": "1.0.236",
-  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/download/v1.0.236/omni-alarm-latest.apk",
-  "bytes": 22898901,
-  "notes": "The walk check reads properly. Its two chips, the steps and the window, now fit their own labels instead of being cut to 5 MIN TO WALK..., so both are readable at any phone width."
+  "versionCode": 269,
+  "versionName": "1.0.269",
+  "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
+  "bytes": 23147744,
+  "notes": "Do Not Disturb: the ring screen and the ring notification now come through with DND on, and Settings has a setup row for the access. The ring notification's Stop now opens the challenge instead of ending the ring without it."
 }
