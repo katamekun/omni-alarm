@@ -1,7 +1,7 @@
 {
-  "versionCode": 298,
-  "versionName": "1.0.298",
+  "versionCode": 299,
+  "versionName": "1.0.299",
   "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
   "bytes": 23176392,
-  "notes": "A stronger photo check: the alarm now compares edges cell by cell, so a different object in the same room, a bright wall or a dark room no longer passes. The take-photo screen is redrawn in the app's own style, and every alarm has Complete: All or Just one under the challenge chips. A photo saved by an older version is no longer compared: the ring says so, and the alarm editor asks you to take the photo again."
+  "notes": "Three fixes. The sound picker plays a sound when you tap it, so you can hear it before you choose it, and long press still works too. Opening an alarm that already has a sound no longer plays it by itself: the editor stays silent, and its Play button is there when you want it. The ring now takes the whole screen and comes up over the lock screen, and the app records whether Android will allow a full-screen alert at all. On Android 14 and newer a sideloaded app is not given that permission by default, so if the ring still does not appear on a locked phone, open Settings, Permissions, Full-screen alerts and allow it; when it is blocked the ring log says so. A photo saved by an older version is still not compared: the ring says so, and the alarm editor asks you to take the photo again."
 }
