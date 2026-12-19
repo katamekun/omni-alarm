@@ -1,7 +1,7 @@
 {
-  "versionCode": 269,
-  "versionName": "1.0.269",
+  "versionCode": 298,
+  "versionName": "1.0.298",
   "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
-  "bytes": 23147744,
-  "notes": "Do Not Disturb: the ring screen and the ring notification now come through with DND on, and Settings has a setup row for the access. The ring notification's Stop now opens the challenge instead of ending the ring without it."
+  "bytes": 23176392,
+  "notes": "A stronger photo check: the alarm now compares edges cell by cell, so a different object in the same room, a bright wall or a dark room no longer passes. The take-photo screen is redrawn in the app's own style, and every alarm has Complete: All or Just one under the challenge chips."
 }
