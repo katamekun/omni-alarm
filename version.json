@@ -3,5 +3,5 @@
   "versionName": "1.0.298",
   "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
   "bytes": 23176392,
-  "notes": "A stronger photo check: the alarm now compares edges cell by cell, so a different object in the same room, a bright wall or a dark room no longer passes. The take-photo screen is redrawn in the app's own style, and every alarm has Complete: All or Just one under the challenge chips."
+  "notes": "A stronger photo check: the alarm now compares edges cell by cell, so a different object in the same room, a bright wall or a dark room no longer passes. The take-photo screen is redrawn in the app's own style, and every alarm has Complete: All or Just one under the challenge chips. A photo saved by an older version is no longer compared: the ring says so, and the alarm editor asks you to take the photo again."
 }
