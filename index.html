@@ -1633,6 +1633,113 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
 @media (prefers-reduced-motion:reduce){.tcard .tick{transition:none}}
 body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 @media (prefers-reduced-motion:reduce){body{transition:none}}
+
+/* ---------------- widgets ---------------- */
+@font-face{font-family:"OmniDot";src:url("images/2-dotmatrix.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+#widgets{
+  --wg-scale:1;
+  --wg-face:"OmniDot",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wg-bg:#0B0B0D;--wg-ink:#ffffff;--wg-ac:#D6191F;--wg-on-ac:#ffffff;
+}
+.wg-tools{display:none;flex-wrap:wrap;align-items:center;gap:14px 30px;margin:0 0 clamp(20px,2.6vw,28px)}
+.js .wg-tools{display:flex}
+.wg-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wg-ctl-h{font-family:"Google Sans",Roboto,sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--on-surface-var)}
+.wg-sw{width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.wg-sw:hover{transform:scale(1.09)}
+.wg-sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 2px var(--surface),0 0 0 4px var(--primary)}
+.wg-opt{appearance:none;min-height:38px;padding:0 15px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--c-high);color:var(--on-surface);
+  font-family:"Google Sans",Roboto,sans-serif;font-size:13.5px;font-weight:500;
+  transition:background .2s var(--ease),color .2s var(--ease)}
+.wg-opt:hover{background:var(--c-highest)}
+.wg-opt[aria-pressed="true"]{background:var(--primary-c);color:var(--on-primary-c)}
+.wg-name{font-size:13.5px;color:var(--on-surface-var);min-width:9ch}
+@media (max-width:660px){.wg-name{display:none}}
+
+.wg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.wg--bar{grid-column:span 2}
+.wg-stack{display:grid;gap:16px;grid-auto-rows:1fr;min-width:0}
+@media (max-width:980px){
+  .wg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-stack{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:660px){
+  .wg-grid{grid-template-columns:minmax(0,1fr)}
+  .wg--bar,.wg-stack{grid-column:span 1}
+  .wg-stack{grid-template-columns:minmax(0,1fr)}
+  .wg-tools{gap:12px 22px}
+}
+
+.wg{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;gap:.42em;min-width:0;
+  padding:calc(15px*var(--wg-scale)) calc(16px*var(--wg-scale)) calc(14px*var(--wg-scale));
+  border:0;border-radius:26px;text-align:left;
+  background:var(--wg-bg);color:var(--wg-ink);
+  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:calc(16px*var(--wg-scale));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wg-ink) 13%,transparent),0 12px 26px rgba(0,0,0,.18);
+  transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),transform .3s var(--ease-emph);
+}
+.wg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(130% 100% at 6% -14%,color-mix(in srgb,var(--wg-ac) 28%,transparent),transparent 62%)}
+button.wg{appearance:none;cursor:pointer;width:100%}
+button.wg:hover{transform:translateY(-2px)}
+button.wg:active{transform:translateY(0)}
+button.wg:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+.wg-label{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;margin:0;
+  font-family:var(--wg-face);font-size:.6em;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--wg-ac)}
+.wg-tag{color:color-mix(in srgb,var(--wg-ink) 46%,transparent);letter-spacing:.1em}
+.wg-time{margin:0;font-family:var(--wg-face);font-size:2.5em;line-height:1.02;letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;color:var(--wg-ink);white-space:nowrap}
+.wg-time--bar{font-size:1.7em}
+.wg-time--sm{font-size:1.45em}
+.wg-sub{margin:0;font-family:var(--wg-face);font-size:.6em;line-height:1.32;letter-spacing:.1em;
+  text-transform:uppercase;color:color-mix(in srgb,var(--wg-ink) 66%,transparent)}
+.wg-meta{margin:0;font-size:.75em;line-height:1.35;color:color-mix(in srgb,var(--wg-ink) 60%,transparent)}
+.wg-num{font-family:var(--wg-face);font-size:1.04em;letter-spacing:.05em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  white-space:nowrap;text-transform:uppercase;margin-left:.3em;
+  color:color-mix(in srgb,var(--wg-ink) 90%,transparent)}
+.wg-rule{display:block;margin-top:auto;width:calc(30px*var(--wg-scale));height:3px;border-radius:2px;background:var(--wg-ac)}
+
+.wg-rows{display:grid;gap:.38em;margin:0;padding:0;list-style:none}
+.wgc{display:grid;grid-template-columns:1fr auto 2.2ch;align-items:baseline;gap:.55em}
+.wgc-city{font-family:var(--wg-face);font-size:.58em;letter-spacing:.12em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--wg-ink) 64%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgc-time{font-family:var(--wg-face);font-size:1.02em;letter-spacing:.02em;color:var(--wg-ink);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wgc-sec{font-family:var(--wg-face);font-size:.54em;letter-spacing:.08em;color:var(--wg-ac);text-align:right;font-variant-numeric:tabular-nums}
+.wgs{display:flex;align-items:baseline;justify-content:space-between;gap:1em}
+.wgs-k{font-family:var(--wg-face);font-size:.56em;letter-spacing:.12em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--wg-ink) 64%,transparent)}
+.wgs-v{font-family:var(--wg-face);font-size:1.12em;color:var(--wg-ink);font-variant-numeric:tabular-nums}
+
+.wg-btns{display:flex;flex-wrap:wrap;gap:.45em}
+.wg-btn,.wg-chip{appearance:none;cursor:pointer;font-family:var(--wg-face);letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid color-mix(in srgb,var(--wg-ink) 26%,transparent);background:transparent;color:var(--wg-ink);
+  border-radius:999px;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.wg-btn{font-size:.6em;padding:.62em 1.05em}
+.wg-chip{font-size:.54em;padding:.5em .8em}
+.wg-btn:hover,.wg-chip:hover{background:color-mix(in srgb,var(--wg-ink) 10%,transparent)}
+.wg-btn[aria-pressed="true"],.wg-chip[aria-pressed="true"]{background:var(--wg-ac);border-color:var(--wg-ac);color:var(--wg-on-ac)}
+
+.wg-days{display:flex;gap:.4em;margin:0;padding:0;list-style:none}
+.wg-days li{width:.6em;height:.6em;border-radius:50%;background:color-mix(in srgb,var(--wg-ink) 20%,transparent)}
+.wg-days li.on{background:var(--wg-ac)}
+.wg-days li.now{box-shadow:inset 0 0 0 1.5px var(--wg-ink)}
+
+.wg--quick[aria-pressed="true"] .wg-time{color:var(--wg-ac)}
+.wg--quick[data-done="true"] .wg-sub{color:var(--wg-ac)}
+.wg--quiet[aria-pressed="false"] .wg-time,.wg--quiet[aria-pressed="false"] .wg-rule{opacity:.42}
+@media (prefers-reduced-motion:reduce){
+  .wg,button.wg{transition:background .3s,color .3s}
+  button.wg:hover{transform:none}
+}
+
+.wg--timer[data-done="true"] .wg-time{color:var(--wg-ac)}
 </style>
 </head>
 <body>
@@ -1874,6 +1981,152 @@ body{transition:background-color .35s var(--ease),color .35s var(--ease)}
         </article>
       </div>
       <p class="note">Every theme in build 1.0.299, each card painted in the colour the app gives that theme. The cards are drawn on this page, not screenshots; the app puts its own glass, fonts and your own picture on top. <span class="js-only">Tap a card and this page wears that theme's own colours, taken from the build. </span>System colours follows your phone's wallpaper, so it stays a card.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--xl" id="widgets" aria-labelledby="wg-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="kicker"><span class="ms" aria-hidden="true">widgets</span>Widgets</p>
+          <h2 class="display-2" id="wg-h">Twenty-three widgets,<br>and these ones run</h2>
+        </div>
+        <p>Cards for the home screen: the next alarm, a world clock, a stopwatch, a timer, a quick nap, and the numbers your mornings leave behind.</p>
+      </div>
+
+      <div class="wg-tools">
+        <div class="wg-ctl">
+          <span class="wg-ctl-h" id="wg-theme-h">Theme</span>
+          <div class="wg-swatches" id="wg-swatches" role="group" aria-labelledby="wg-theme-h"></div>
+          <span class="wg-name" id="wg-theme-name" aria-live="polite">Katame</span>
+        </div>
+        <div class="wg-ctl">
+          <span class="wg-ctl-h" id="wg-face-h">Face</span>
+          <div role="group" aria-labelledby="wg-face-h" style="display:flex;gap:6px">
+            <button class="wg-opt" type="button" data-face="dot" aria-pressed="true">Dot</button>
+            <button class="wg-opt" type="button" data-face="mono" aria-pressed="false">Mono</button>
+            <button class="wg-opt" type="button" data-face="round" aria-pressed="false">Round</button>
+          </div>
+        </div>
+        <div class="wg-ctl">
+          <span class="wg-ctl-h" id="wg-size-h">Size</span>
+          <div role="group" aria-labelledby="wg-size-h" style="display:flex;gap:6px">
+            <button class="wg-opt" type="button" data-size="s" aria-pressed="false">S</button>
+            <button class="wg-opt" type="button" data-size="m" aria-pressed="true">M</button>
+            <button class="wg-opt" type="button" data-size="l" aria-pressed="false">L</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wg-grid rv">
+
+        <article class="wg wg--next">
+          <p class="wg-label"><span>Next alarm</span><span class="wg-tag">Work</span></p>
+          <p class="wg-time">07:00</p>
+          <p class="wg-sub">Every day · app sound</p>
+          <p class="wg-meta">Rings in <span class="wg-num" data-wg="next-cd">07:12:41</span></p>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="wg wg--clock">
+          <p class="wg-label"><span>World clock</span><span class="wg-tag">4 cities</span></p>
+          <ul class="wg-rows">
+            <li class="wgc" data-tz="Africa/Cairo"><span class="wgc-city">Cairo</span><span class="wgc-time">--:--</span><span class="wgc-sec">--</span></li>
+            <li class="wgc" data-tz="Europe/London"><span class="wgc-city">London</span><span class="wgc-time">--:--</span><span class="wgc-sec">--</span></li>
+            <li class="wgc" data-tz="America/New_York"><span class="wgc-city">New York</span><span class="wgc-time">--:--</span><span class="wgc-sec">--</span></li>
+            <li class="wgc" data-tz="Asia/Tokyo"><span class="wgc-city">Tokyo</span><span class="wgc-time">--:--</span><span class="wgc-sec">--</span></li>
+          </ul>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="wg wg--watch">
+          <p class="wg-label"><span>Stopwatch</span><span class="wg-tag" data-wg="sw-state">Ready</span></p>
+          <p class="wg-time" data-wg="sw-time">00:00.00</p>
+          <div class="wg-btns">
+            <button class="wg-btn" type="button" data-wg="sw-toggle" aria-pressed="false">Start</button>
+            <button class="wg-btn" type="button" data-wg="sw-reset">Reset</button>
+          </div>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="wg wg--bar">
+          <p class="wg-label"><span>Next alarm</span><span class="wg-tag" data-wg="next-day">Tomorrow</span></p>
+          <p class="wg-time wg-time--bar">07:00 <span class="wg-tag" style="font-size:.5em;letter-spacing:.1em">Work</span></p>
+          <p class="wg-meta">Rings in <span class="wg-num" data-wg="bar-cd">07h 12m</span></p>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <button class="wg wg--quick" type="button" data-wg="qa" aria-pressed="false">
+          <span class="wg-label"><span>Quick alarm</span><span class="wg-tag">10 min</span></span>
+          <span class="wg-time" data-wg="qa-time">10:00</span>
+          <span class="wg-sub" data-wg="qa-sub">Tap to start</span>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </button>
+
+        <article class="wg wg--timer">
+          <p class="wg-label"><span>Timer</span><span class="wg-tag" data-wg="tm-state">5 min</span></p>
+          <p class="wg-time" data-wg="tm-time">05:00</p>
+          <div class="wg-btns">
+            <button class="wg-chip" type="button" data-wg="tm-preset" data-min="1" aria-pressed="false">1m</button>
+            <button class="wg-chip" type="button" data-wg="tm-preset" data-min="5" aria-pressed="true">5m</button>
+            <button class="wg-chip" type="button" data-wg="tm-preset" data-min="10" aria-pressed="false">10m</button>
+          </div>
+          <div class="wg-btns">
+            <button class="wg-btn" type="button" data-wg="tm-toggle" aria-pressed="false">Start</button>
+            <button class="wg-btn" type="button" data-wg="tm-reset">Reset</button>
+          </div>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="wg wg--stats">
+          <p class="wg-label"><span>Stats</span><span class="wg-tag">This week</span></p>
+          <ul class="wg-rows">
+            <li class="wgs"><span class="wgs-k">Snoozes</span><span class="wgs-v">5</span></li>
+            <li class="wgs"><span class="wgs-k">Missed mornings</span><span class="wgs-v">2</span></li>
+            <li class="wgs"><span class="wgs-k">Best streak</span><span class="wgs-v">9</span></li>
+          </ul>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <article class="wg wg--streak">
+          <p class="wg-label"><span>Wake streak</span><span class="wg-tag">Best 9</span></p>
+          <p class="wg-time wg-time--sm">07 <span class="wg-tag" style="font-size:.42em;letter-spacing:.12em">mornings</span></p>
+          <ul class="wg-days" aria-hidden="true">
+            <li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on"></li><li class="on now"></li>
+          </ul>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <button class="wg wg--quiet" type="button" data-wg="qh" aria-pressed="true">
+          <span class="wg-label"><span>Quiet hours</span><span class="wg-tag" data-wg="qh-state">On</span></span>
+          <span class="wg-time wg-time--bar" data-wg="qh-range">23:00 – 06:30</span>
+          <span class="wg-sub" data-wg="qh-sub">Silent until 06:30</span>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </button>
+
+        <article class="wg wg--bed">
+          <p class="wg-label"><span>Bedtime</span><span class="wg-tag">Reminder</span></p>
+          <p class="wg-time">23:00</p>
+          <p class="wg-meta">In <span class="wg-num" data-wg="bed-cd">03:42:11</span></p>
+          <span class="wg-rule" aria-hidden="true"></span>
+        </article>
+
+        <div class="wg-stack">
+          <article class="wg wg--mini">
+            <p class="wg-label"><span>Clock</span></p>
+            <p class="wg-time wg-time--sm" data-wg="mini-clock">--:--</p>
+            <span class="wg-rule" aria-hidden="true"></span>
+          </article>
+          <article class="wg wg--mini">
+            <p class="wg-label"><span>Today</span></p>
+            <p class="wg-time wg-time--sm" data-wg="mini-date">--- --</p>
+            <span class="wg-rule" aria-hidden="true"></span>
+          </article>
+        </div>
+
+      </div>
+
+      <p class="note">The app's own widget cards, drawn on this page rather than screenshotted, with the dot face, the theme colours and the controls all working here. On a phone they live on the home screen and run inside OMNI ALARM; this is a preview of the cards, not the app.</p>
     </div>
   </section>
 
@@ -2793,6 +3046,322 @@ body{transition:background-color .35s var(--ease),color .35s var(--ease)}
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var known = saved && cards.some(function (c) { return c.getAttribute('data-skin') === saved; });
   apply(known ? saved : null, false);
+})();
+</script>
+<script>
+/* ============================================================
+   widgets: the app's home-screen cards, drawn here and running
+   ============================================================ */
+(function () {
+  var sec = document.getElementById('widgets');
+  if (!sec) return;
+  var q = function (s) { return sec.querySelector(s); };
+  var qa = function (s) { return [].slice.call(sec.querySelectorAll(s)); };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  /* ---------- theme, face, size ---------- */
+  var THEMES = [
+    { id: 'katame',  name: 'Katame',         bg: '#0B0B0D', ink: '#ffffff', ac: '#D6191F', on: '#ffffff' },
+    { id: 'amoled',  name: 'AMOLED black',   bg: '#000000', ink: '#ffffff', ac: '#4C7DFF', on: '#ffffff' },
+    { id: 'lineart', name: 'Line art',       bg: '#17171A', ink: '#EDEDF0', ac: '#EDEDF0', on: '#141314' },
+    { id: 'light',   name: 'Light',          bg: '#FFFFFF', ink: '#141314', ac: '#3D5AFE', on: '#ffffff' },
+    { id: 'sky',     name: 'Sky',            bg: '#F2F8FE', ink: '#0C1B27', ac: '#0A7BD6', on: '#ffffff' },
+    { id: 'teal',    name: 'Teal',           bg: '#F6FAFA', ink: '#0A201F', ac: '#006A6A', on: '#ffffff' },
+    { id: 'violet',  name: 'Violet',         bg: '#FAF9FF', ink: '#191228', ac: '#7B4DFF', on: '#ffffff' },
+    { id: 'rose',    name: 'Rose',           bg: '#FDF7F9', ink: '#2B0B18', ac: '#C2185B', on: '#ffffff' },
+    { id: 'amber',   name: 'Amber',          bg: '#FBFAF6', ink: '#241A00', ac: '#9A6200', on: '#ffffff' },
+    { id: 'pixel',   name: 'Pixel',          bg: '#131314', ink: '#E6E3E3', ac: '#A8C7FA', on: '#141314' },
+    { id: 'radar',   name: 'Green on black', bg: '#000000', ink: '#00E676', ac: '#00E676', on: '#141314' }
+  ];
+  var FACES = {
+    dot:   '"OmniDot", ui-monospace, SFMono-Regular, Menlo, monospace',
+    mono:  'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    round: '"Google Sans", Roboto, "Helvetica Neue", Arial, sans-serif'
+  };
+  var SIZES = { s: 0.88, m: 1, l: 1.14 };
+
+  var swWrap = q('#wg-swatches');
+  var nameEl = q('#wg-theme-name');
+
+  function applyTheme(t) {
+    sec.style.setProperty('--wg-bg', t.bg);
+    sec.style.setProperty('--wg-ink', t.ink);
+    sec.style.setProperty('--wg-ac', t.ac);
+    sec.style.setProperty('--wg-on-ac', t.on);
+    if (nameEl) nameEl.textContent = t.name;
+    qa('.wg-sw').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t.id ? 'true' : 'false');
+    });
+  }
+
+  if (swWrap) {
+    THEMES.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wg-sw';
+      b.style.setProperty('--sw', t.ac);
+      b.setAttribute('data-theme', t.id);
+      b.setAttribute('title', t.name);
+      b.setAttribute('aria-label', t.name + ' theme');
+      b.setAttribute('aria-pressed', t.id === 'katame' ? 'true' : 'false');
+      b.addEventListener('click', function () { applyTheme(t); });
+      swWrap.appendChild(b);
+    });
+  }
+
+  qa('[data-face]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sec.style.setProperty('--wg-face', FACES[b.getAttribute('data-face')] || FACES.dot);
+      qa('[data-face]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  qa('[data-size]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sec.style.setProperty('--wg-scale', SIZES[b.getAttribute('data-size')] || 1);
+      qa('[data-size]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  /* ---------- clocks ---------- */
+  function nextAt(h, m) {
+    var d = new Date();
+    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m, 0, 0);
+    if (t.getTime() <= d.getTime()) t.setDate(t.getDate() + 1);
+    return t.getTime();
+  }
+  function hms(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+  }
+  function hm(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    return pad(Math.floor(s / 3600)) + 'h ' + pad(Math.floor(s % 3600 / 60)) + 'm';
+  }
+  function shortClock(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+  }
+
+  var nextTgt = nextAt(7, 0);
+  var bedTgt = nextAt(23, 0);
+  var nextEl = q('[data-wg="next-cd"]');
+  var nextDayEl = q('[data-wg="next-day"]');
+  var barEl = q('[data-wg="bar-cd"]');
+  var bedEl = q('[data-wg="bed-cd"]');
+  var miniClock = q('[data-wg="mini-clock"]');
+  var miniDate = q('[data-wg="mini-date"]');
+  var DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  var wcRows = qa('.wgc');
+  var wcFmt = wcRows.map(function (row) {
+    var tz = row.getAttribute('data-tz');
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      });
+    } catch (e) { return null; }
+  });
+
+  /* ---------- stopwatch ---------- */
+  var swTime = q('[data-wg="sw-time"]');
+  var swToggle = q('[data-wg="sw-toggle"]');
+  var swReset = q('[data-wg="sw-reset"]');
+  var swState = q('[data-wg="sw-state"]');
+  var swElapsed = 0, swStartAt = 0, swRunning = false, swRaf = 0;
+
+  function swShow(ms) {
+    if (!swTime) return;
+    swTime.textContent = pad(Math.floor(ms / 60000)) + ':' + pad(Math.floor(ms % 60000 / 1000)) + '.' + pad(Math.floor(ms % 1000 / 10));
+  }
+  function swLoop() {
+    if (!swRunning) return;
+    swShow(swElapsed + (performance.now() - swStartAt));
+    swRaf = requestAnimationFrame(swLoop);
+  }
+  function swStop() {
+    if (swRunning) swElapsed += performance.now() - swStartAt;
+    swRunning = false;
+    if (swRaf) cancelAnimationFrame(swRaf);
+    swRaf = 0;
+  }
+  if (swToggle) {
+    swToggle.addEventListener('click', function () {
+      if (swRunning) {
+        swStop();
+        swToggle.textContent = 'Start';
+        swToggle.setAttribute('aria-pressed', 'false');
+        if (swState) swState.textContent = 'Paused';
+        swShow(swElapsed);
+      } else {
+        swStartAt = performance.now();
+        swRunning = true;
+        swToggle.textContent = 'Pause';
+        swToggle.setAttribute('aria-pressed', 'true');
+        if (swState) swState.textContent = 'Running';
+        swRaf = requestAnimationFrame(swLoop);
+      }
+    });
+  }
+  if (swReset) {
+    swReset.addEventListener('click', function () {
+      swStop();
+      swElapsed = 0;
+      swShow(0);
+      if (swToggle) { swToggle.textContent = 'Start'; swToggle.setAttribute('aria-pressed', 'false'); }
+      if (swState) swState.textContent = 'Ready';
+    });
+  }
+
+  /* ---------- timer ---------- */
+  var tmTime = q('[data-wg="tm-time"]');
+  var tmState = q('[data-wg="tm-state"]');
+  var tmToggle = q('[data-wg="tm-toggle"]');
+  var tmCard = q('.wg--timer');
+  var tmTotal = 300000, tmLeft = 300000, tmEnd = 0, tmRunning = false;
+
+  function tmShow(ms) {
+    if (!tmTime) return;
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    tmTime.textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+  }
+  function tmArm(ms) {
+    tmRunning = false;
+    tmEnd = 0;
+    tmLeft = ms;
+    tmShow(ms);
+    if (tmToggle) { tmToggle.textContent = 'Start'; tmToggle.setAttribute('aria-pressed', 'false'); }
+    if (tmState) tmState.textContent = Math.round(ms / 60000) + ' min';
+    if (tmCard) tmCard.setAttribute('data-done', 'false');
+  }
+  function tmTick(t) {
+    if (!tmRunning) return;
+    var left = tmEnd - t;
+    if (left <= 0) {
+      tmRunning = false;
+      tmLeft = 0;
+      tmShow(0);
+      if (tmToggle) { tmToggle.textContent = 'Start'; tmToggle.setAttribute('aria-pressed', 'false'); }
+      if (tmState) tmState.textContent = 'Time up';
+      if (tmCard) tmCard.setAttribute('data-done', 'true');
+      return;
+    }
+    tmShow(left);
+  }
+  qa('[data-wg="tm-preset"]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var min = parseInt(b.getAttribute('data-min'), 10) || 5;
+      tmTotal = min * 60000;
+      tmArm(tmTotal);
+      qa('[data-wg="tm-preset"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  if (tmToggle) {
+    tmToggle.addEventListener('click', function () {
+      if (tmRunning) {
+        tmLeft = Math.max(0, tmEnd - Date.now());
+        tmRunning = false;
+        tmToggle.textContent = 'Resume';
+        tmToggle.setAttribute('aria-pressed', 'false');
+        if (tmState) tmState.textContent = 'Paused';
+      } else {
+        if (tmLeft <= 0) tmLeft = tmTotal;
+        tmEnd = Date.now() + tmLeft;
+        tmRunning = true;
+        tmToggle.textContent = 'Pause';
+        tmToggle.setAttribute('aria-pressed', 'true');
+        if (tmState) tmState.textContent = 'Running';
+        if (tmCard) tmCard.setAttribute('data-done', 'false');
+      }
+    });
+  }
+  var tmReset = q('[data-wg="tm-reset"]');
+  if (tmReset) tmReset.addEventListener('click', function () { tmArm(tmTotal); });
+
+  /* ---------- quick alarm: one tap starts ten minutes, a second tap stops ---------- */
+  var qaEl = q('[data-wg="qa"]');
+  var qaTime = q('[data-wg="qa-time"]');
+  var qaSub = q('[data-wg="qa-sub"]');
+  var qaLeft = 600000, qaEnd = 0, qaRunning = false;
+
+  function qaIdle(text) {
+    qaRunning = false;
+    qaEnd = 0;
+    qaLeft = 600000;
+    if (qaTime) qaTime.textContent = '10:00';
+    if (qaSub) qaSub.textContent = text || 'Tap to start';
+    if (qaEl) { qaEl.setAttribute('aria-pressed', 'false'); qaEl.setAttribute('data-done', 'false'); }
+  }
+  function qaTick(t) {
+    if (!qaRunning) return;
+    var left = qaEnd - t;
+    if (left <= 0) {
+      qaRunning = false;
+      if (qaTime) qaTime.textContent = '00:00';
+      if (qaSub) qaSub.textContent = 'Nap over';
+      if (qaEl) { qaEl.setAttribute('aria-pressed', 'false'); qaEl.setAttribute('data-done', 'true'); }
+      return;
+    }
+    if (qaTime) qaTime.textContent = shortClock(left);
+  }
+  if (qaEl) {
+    qaEl.addEventListener('click', function () {
+      if (qaRunning) { qaIdle('Tap to start'); return; }
+      qaEnd = Date.now() + 600000;
+      qaRunning = true;
+      qaEl.setAttribute('aria-pressed', 'true');
+      qaEl.setAttribute('data-done', 'false');
+      if (qaSub) qaSub.textContent = 'Tap to stop';
+      if (qaTime) qaTime.textContent = '10:00';
+    });
+  }
+
+  /* ---------- quiet hours ---------- */
+  var qh = q('[data-wg="qh"]');
+  if (qh) {
+    qh.addEventListener('click', function () {
+      var on = qh.getAttribute('aria-pressed') === 'true';
+      qh.setAttribute('aria-pressed', on ? 'false' : 'true');
+      var st = q('[data-wg="qh-state"]');
+      var sub = q('[data-wg="qh-sub"]');
+      if (st) st.textContent = on ? 'Off' : 'On';
+      if (sub) sub.textContent = on ? 'Off' : 'Silent until 06:30';
+    });
+  }
+
+  /* ---------- one tick a second for everything on a clock ---------- */
+  function tick() {
+    var d = new Date();
+    var t = d.getTime();
+    if (nextTgt - t <= 0) nextTgt = nextAt(7, 0);
+    if (bedTgt - t <= 0) bedTgt = nextAt(23, 0);
+    if (nextEl) nextEl.textContent = hms(nextTgt - t);
+    if (nextDayEl) {
+      var nd = new Date(nextTgt);
+      nextDayEl.textContent = (nd.getDate() === d.getDate() && nd.getMonth() === d.getMonth()) ? 'Today' : 'Tomorrow';
+    }
+    if (barEl) barEl.textContent = hm(nextTgt - t);
+    if (bedEl) bedEl.textContent = hms(bedTgt - t);
+    if (miniClock) miniClock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (miniDate) miniDate.textContent = DOW[d.getDay()] + ' ' + pad(d.getDate());
+    wcRows.forEach(function (row, i) {
+      var f = wcFmt[i];
+      if (!f) return;
+      var p = {};
+      f.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      var h = row.querySelector('.wgc-time');
+      var s = row.querySelector('.wgc-sec');
+      if (h) h.textContent = p.hour + ':' + p.minute;
+      if (s) s.textContent = p.second;
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+  /* the timer and the quick alarm move on their own beat so a start shows at once */
+  setInterval(function () {
+    var t = Date.now();
+    tmTick(t);
+    qaTick(t);
+  }, 200);
 })();
 </script>
 </body>
