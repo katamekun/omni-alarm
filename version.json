@@ -1,7 +1,7 @@
 {
-  "versionCode": 299,
-  "versionName": "1.0.299",
+  "versionCode": 370,
+  "versionName": "1.0.370",
   "apkUrl": "https://github.com/katamekun/omni-alarm/releases/latest/download/omni-alarm-latest.apk",
-  "bytes": 23176392,
-  "notes": "Three fixes. The sound picker plays a sound when you tap it, so you can hear it before you choose it, and long press still works too. Opening an alarm that already has a sound no longer plays it by itself: the editor stays silent, and its Play button is there when you want it. The ring now takes the whole screen and comes up over the lock screen, and the app records whether Android will allow a full-screen alert at all. On Android 14 and newer a sideloaded app is not given that permission by default, so if the ring still does not appear on a locked phone, open Settings, Permissions, Full-screen alerts and allow it; when it is blocked the ring log says so. A photo saved by an older version is still not compared: the ring says so, and the alarm editor asks you to take the photo again."
+  "bytes": 23482850,
+  "notes": "Widgets, the clock and the alarm editor. Every widget card is drawn from the theme the app has stored, and the widgets have their own font and their own size, set in the app's settings. Three new cards: a 4x1 next-alarm bar with the time, the name and how long is left; a stats card with snoozes, missed mornings and the best streak; and a quick-alarm card that starts the app's own ten minute nap on one tap, with a second tap to stop it. A quarter of an hour before the next alarm the app posts one notification naming it, and says nothing if that alarm has moved or gone. The world clock opens a full city picker with search. A repeating alarm carries no challenge block, and the ring screen has one control that ends the repeat for good. The editor is the kind picked with the plus, and opening and saving an alarm no longer clears its interval or its challenge. Nothing is device-tested."
 }
