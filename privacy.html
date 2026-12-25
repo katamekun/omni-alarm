@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fff8f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f0f0d" media="(prefers-color-scheme: dark)">
 <title>OMNI ALARM - Privacy Policy</title>
-<meta name="description" content="How OMNI ALARM handles your data: no account, alarms, places, tasks and settings stay on your phone, and exactly what Firebase Analytics records and does not.">
+<meta name="description" content="How OMNI ALARM handles your data: no account, alarms, places, tasks and settings stay on your phone, and the short list of things the app asks the internet for.">
 <meta name="color-scheme" content="light dark">
 <meta name="google-site-verification" content="oieq9LBxfFUJRd6wtkUa5fzGrKKP9aZDd1NkhHX0Qkg" />
 <link rel="canonical" href="https://katamekun.github.io/omni-alarm/privacy.html">
@@ -718,7 +718,7 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
     <h1>PRIVACY</h1>
     <p class="lede">What OMNI ALARM does with your data, in plain words. No account, no sign in, no ads. Your alarms, places, tasks and settings stay on your phone.</p>
     <dl class="meta">
-      <div><dt>LAST UPDATED</dt><dd>9 December 2026</dd></div>
+      <div><dt>LAST UPDATED</dt><dd>25 December 2026</dd></div>
       <div><dt>APPLIES TO</dt><dd>OMNI ALARM for Android</dd></div>
       <div><dt>BUILT BY</dt><dd>Katame</dd></div>
     </dl>
@@ -747,8 +747,8 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
       <p>Location is used on the phone, to ring your place alarms and to show where you are on the map. Your position is not sent to us.</p>
       <p>Two things do leave the phone, and only when you use them:</p>
       <ul class="list">
-        <li><strong>Place search.</strong> If you look for a place by name, the words you type are sent to OpenStreetMap's Nominatim and Photon search services to find it.</li>
-        <li><strong>The map.</strong> Map tiles are loaded from Esri ArcGIS, and your coordinates go along with those requests, as they do with any map.</li>
+        <li><strong>Place search.</strong> While you search for a place or pick one, the words you type are sent to OpenStreetMap's Nominatim, Photon, Geoapify and Wikidata to find it. If you pick a spot on the map and the app looks up what is there, that spot's coordinates go with the search.</li>
+        <li><strong>The map.</strong> Map tiles are loaded from OpenStreetMap and the map library's other tile hosts. Each request asks for the piece of map you are looking at, so it carries the coordinates of that area, as any map does.</li>
       </ul>
     </div>
   </section>
@@ -756,7 +756,7 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
   <section>
     <div class="head"><span class="dot"></span><h2>WEATHER</h2><span class="rule"></span></div>
     <div class="body">
-      <p>If you turn on weather aware alarms, the coordinates of that place alarm are sent to Open-Meteo to get the forecast for that spot. Nothing else is sent, and it happens only for alarms where you asked for it.</p>
+      <p>If you turn on weather aware alarms, your phone's coordinates are sent to Open-Meteo to get the forecast for that spot, cut to four decimals, which is about 11 metres. Nothing else is sent, the answer is kept for an hour, and it happens only when the switch is on.</p>
     </div>
   </section>
 
@@ -770,45 +770,28 @@ footer nav a:hover{color:var(--on-surface);background:color-mix(in srgb,var(--on
   <section>
     <div class="head"><span class="dot"></span><h2>CAMERA AND MICROPHONE</h2><span class="rule"></span></div>
     <div class="body">
-      <p>Both are used only by alarm challenges, to scan a code or to listen for a sound when you switch an alarm off. Nothing is recorded, stored or uploaded.</p>
+      <p>Both are used only by alarm challenges, to scan a code or to listen for a sound when you switch an alarm off. Your photo never leaves this phone. The app keeps only a small numeric fingerprint of it, in its own private storage, so the alarm can tell your shot apart. No picture file is saved, and nothing about it is uploaded.</p>
     </div>
   </section>
 
   <section>
-    <div class="head"><span class="dot"></span><h2>HOW THE APP MEASURES ITSELF</h2><span class="rule"></span></div>
+    <div class="head"><span class="dot"></span><h2>WHAT ELSE LEAVES YOUR PHONE</h2><span class="rule"></span></div>
     <div class="body">
-      <p>The app uses Google Firebase Analytics, a service run by Google, to see how the app is used so that the parts causing trouble can be fixed. The app sends no events of its own. Firebase records only its own standard automatic ones.</p>
+      <p>Three more requests, and nothing else.</p>
+      <ul class="list">
+        <li><strong>The update check.</strong> When the app opens, at most once a day, it asks katamekun.github.io, or GitHub's raw file host, for version.json, the small file that says which version is current. Nothing goes with that request, not even the version you have installed.</li>
+        <li><strong>The supporters list.</strong> When you open the supporters screen, the app asks the same two hosts for supporters.txt, the list of names on that screen. Nothing goes with that request either.</li>
+        <li><strong>A map link you paste.</strong> If you paste a map link, the app follows it to read its coordinates, so whatever site the link points at is contacted.</li>
+      </ul>
+      <p>The tip buttons on the supporters screen open in your browser, so those requests belong to the browser, not the app.</p>
+      <p>Those, with the place search, the map and the weather requests above, are every time the app goes online. There is no analytics in the app, no crash reporting, no ad code and no device identifier, so there is nothing of that kind to switch off.</p>
     </div>
-    <div class="split">
-      <div class="card">
-        <h3>WHAT FIREBASE RECORDS</h3>
-        <ul class="list">
-          <li>When the app is opened, including the first launch after an install or a reinstall</li>
-          <li>When a session starts, and while the app stays in use</li>
-          <li>When the app or the Android system is updated</li>
-          <li>When the app is uninstalled, only where the store reports it</li>
-          <li>Which screen of the app is open, by its technical name</li>
-          <li>Along with those: an app instance identifier, the device model, the Android version, the app version, the language, and an approximate location worked out from the IP address</li>
-        </ul>
-      </div>
-      <div class="card no">
-        <h3>WHAT IT DOES NOT RECORD</h3>
-        <ul class="list">
-          <li>The contents of your alarms, reminders or tasks</li>
-          <li>The names of your contacts, or the keywords you set</li>
-          <li>The places and locations you save</li>
-          <li>Your name, your email, or any account</li>
-          <li>Your advertising ID, which is switched off in the app</li>
-        </ul>
-      </div>
-    </div>
-    <p class="note">Google handles that data as the analytics provider. Nothing collected this way is sold, and nothing is shared with anyone else. There is no switch in the app that turns analytics off. If you want the analytics for your install removed, email <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a> and it will be deleted.</p>
   </section>
 
   <section>
     <div class="head"><span class="dot"></span><h2>GETTING IN TOUCH</h2><span class="rule"></span></div>
     <div class="body">
-      <p>Apart from the analytics above, and the map, place search and weather requests you trigger, the app does not collect your name, your email, your contacts or any identifier.</p>
+      <p>Apart from the requests listed above, the app does not collect your name, your email, your contacts or any identifier.</p>
       <p>If anything here is unclear, or you want your data removed, write to <a href="mailto:katamekun1@gmail.com">katamekun1@gmail.com</a>.</p>
     </div>
   </section>
